@@ -26,8 +26,33 @@
 .control-stack{display:flex;flex-direction:column;gap:8px}.settings-row{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.settings-row button{flex:1;min-width:105px}.section-label{font-size:9px;letter-spacing:.18em;color:#75dce9;font-weight:900;margin:14px 0 7px}.choices.compact{margin:8px 0 14px}.choices.compact .choice{padding:10px}.choice small{line-height:1.35}.menu-note{font-size:10px;color:#91aeba;margin:8px 0}.control.small{min-height:38px;padding:9px 12px;font-size:10px}
 .toast{position:absolute;top:23%;left:50%;transform:translate(-50%,-8px);opacity:0;transition:.18s ease;background:#071723eF;border:1px solid #65dce9a0;border-radius:16px;padding:12px 20px;text-align:center;min-width:130px;box-shadow:0 10px 30px #0008}
 .toast.show{opacity:1;transform:translate(-50%,0)}.toast b{display:block;color:var(--gold);font-size:27px}.toast.round-end{border-color:#ffc76a99}.toast.round-end b{font-size:22px}.toast span{font-size:10px;letter-spacing:.16em;color:#b9d5de}
-.overlay{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,#06111ad9,#06111a9c);backdrop-filter:blur(10px);z-index:5}
-.dialog{width:min(440px,100%);border:1px solid #8ad8e52e;border-radius:24px;background:linear-gradient(145deg,#142b3bF2,#081521F5);padding:25px;box-shadow:0 24px 80px #000a}
+.overlay{position:fixed;inset:0;display:block;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 14px calc(18px + env(safe-area-inset-bottom));touch-action:pan-y}
+.dialog{width:min(500px,100%);margin:0 auto;max-height:none;overflow:visible;border:1px solid #8ad8e52e;border-radius:24px;background:linear-gradient(145deg,rgba(20,43,59,.97),rgba(8,21,33,.98));padding:20px;box-shadow:0 24px 80px #000a}
+.start{position:sticky;bottom:0;z-index:4;margin-top:10px;box-shadow:0 -8px 18px #081521}
+.preview-stage{height:148px;border:1px solid #80d7e633;border-radius:17px;overflow:hidden;position:relative;margin:12px 0 15px;background:#172c38;isolation:isolate}
+.preview-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,#06121ad9);z-index:1}
+.preview-scene{position:absolute;inset:0;overflow:hidden;transition:background .25s}
+.preview-scene.indoor{background:linear-gradient(180deg,#647f8d 0%,#293f4c 55%,#182832 56%,#0c1821 100%)}
+.preview-scene.field{background:linear-gradient(180deg,#78b6d7 0%,#c0d9d4 56%,#6b8d5c 57%,#354f37 100%)}
+.preview-scene.mountain{background:linear-gradient(180deg,#8ab0c5 0%,#c3d2d1 48%,#586c71 49%,#263c42 100%)}
+.preview-scene.estate{background:linear-gradient(180deg,#8ebbd2 0%,#d3d9ca 55%,#63835d 56%,#294c37 100%)}
+.preview-horizon{position:absolute;left:-8%;right:-8%;bottom:24px;height:58px;background:#526b59;clip-path:polygon(0 70%,18% 25%,34% 65%,52% 5%,70% 58%,88% 18%,100% 65%,100% 100%,0 100%)}
+.preview-scene.indoor .preview-horizon{height:100%;bottom:0;background:repeating-linear-gradient(90deg,transparent 0 17%,#a7c4ce20 17.5% 18%,transparent 18.5% 33%),linear-gradient(180deg,#2d4855,#182d38)}
+.preview-scene.mountain .preview-horizon{background:#52656d;clip-path:polygon(0 85%,18% 20%,31% 55%,52% 0,68% 52%,82% 16%,100% 72%,100% 100%,0 100%)}
+.preview-scene.estate .preview-horizon{background:#41664a}
+.preview-house{display:none;position:absolute;bottom:34px;left:42%;width:90px;height:47px;background:#c4b99e;border:2px solid #e3d8bf}
+.preview-house:before{content:"";position:absolute;left:-12px;top:-23px;border-left:57px solid transparent;border-right:57px solid transparent;border-bottom:27px solid #594b43}
+.preview-scene.estate .preview-house{display:block}
+.preview-target{position:absolute;left:50%;top:38%;width:38px;height:38px;border:3px solid #f4f1e7;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#e44c40 0 12%,#f2eee3 14% 30%,#1c2a31 32% 46%,#eee 48% 64%,#25333a 66% 100%);box-shadow:0 4px 12px #0008}
+.preview-target:after{content:"";position:absolute;left:50%;top:100%;height:46px;border-left:3px solid #283840}
+.preview-trees{position:absolute;bottom:26px;left:8%;right:8%;height:55px;background:radial-gradient(ellipse at 12% 85%,#244b37 0 16px,transparent 17px),radial-gradient(ellipse at 82% 75%,#244b37 0 22px,transparent 23px),radial-gradient(ellipse at 91% 88%,#315a3e 0 16px,transparent 17px)}
+.preview-gun{position:absolute;z-index:2;right:12px;bottom:12px;width:52%;height:80px;filter:drop-shadow(0 8px 5px #0009);transition:transform .2s}
+.preview-gun svg{width:100%;height:100%;overflow:visible}
+.preview-caption{position:absolute;z-index:3;left:13px;bottom:11px;font-size:9px;letter-spacing:.16em;color:#dffaff;font-weight:900;text-shadow:0 2px 5px #000}
+.preview-badge{position:absolute;z-index:3;right:12px;top:10px;border:1px solid #d5f7ff55;background:#071723a8;border-radius:20px;padding:5px 8px;font-size:8px;letter-spacing:.12em}
+.choices .choice{min-height:58px;cursor:pointer}.choice.active{box-shadow:inset 0 0 0 1px #5de1f2,0 0 18px #5de1f21a}
+@media(max-width:520px){.overlay{padding:8px 10px calc(12px + env(safe-area-inset-bottom))}.dialog{padding:16px;border-radius:20px}.dialog h1{font-size:29px}.preview-stage{height:130px}.choices{gap:7px;margin:12px 0}.choice{padding:11px 9px}.choice b{font-size:11px}.choice small{font-size:9px}.start{padding:15px;margin-bottom:2px}}
+\n.overlay{background:linear-gradient(180deg,#06111ad9,#06111a9c);backdrop-filter:blur(10px);z-index:5}
 .eyebrow{font-size:10px;letter-spacing:.24em;color:var(--cyan);font-weight:800}.dialog h1{font-size:34px;line-height:1;margin:12px 0 10px;letter-spacing:-.04em}.dialog p{color:#a9c2cc;font-size:13px;line-height:1.6}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px 0}
 .choice{padding:14px 12px;text-align:left;border-radius:14px;background:#ffffff08;border:1px solid #9bd5e526;color:#eafaff}.choice.active{border-color:#5de1f2;background:#5de1f214}.choice b{display:block;font-size:12px}.choice small{display:block;margin-top:4px;color:#9db8c2;font-size:10px}
 .start{width:100%;border:0;border-radius:14px;padding:16px;background:linear-gradient(100deg,#67e3ef,#a1f0e1);color:#06202a;font-weight:1000;letter-spacing:.15em}
@@ -48,7 +73,13 @@
  <div class="controls"><div class="control-stack"><button class="control small" id="zoom">SCOPE 1×</button><button class="control small" id="reset">RECENTER</button><button class="control small" id="reticleToggle">CROSSHAIR ON</button></div><button class="fire" id="fire">FIRE</button></div></div>
 </div>
 <div class="overlay" id="intro"><div class="dialog">
- <div class="eyebrow">AIM & HIT · FIELD TEST 01</div><h1>Own the<br>perfect shot.</h1>
+ <div class="eyebrow">AIM & HIT · FIELD TEST 01</div>
+ <div class="preview-stage" id="previewStage">
+  <div class="preview-scene indoor" id="previewScene"><div class="preview-horizon"></div><div class="preview-trees"></div><div class="preview-house"></div><div class="preview-target"></div></div>
+  <div class="preview-gun" id="previewGun"><svg viewBox="0 0 360 120" aria-label="Selected sport weapon preview"><path d="M22 35 L218 35 L238 48 L238 62 L90 62 L78 92 L42 92 L54 60 L22 60Z" fill="#35434b" stroke="#9fb3ba" stroke-width="4"/><path d="M100 62 L150 62 L165 112 L119 112Z" fill="#151f25" stroke="#6d7d84" stroke-width="3"/><path d="M35 27 L210 27 L210 35 L35 35Z" fill="#84949a"/></svg></div>
+  <div class="preview-caption" id="previewCaption">INDOOR RANGE · SPORT PISTOL</div><div class="preview-badge">3D RANGE PREVIEW</div>
+ </div>
+ <h1>Own the<br>perfect shot.</h1>
  <p>A fully 3D precision range. Look around, settle your sights and place each shot. Score is calculated from the exact point of impact — the closer to the centre, the higher the reward.</p>
  <div class="section-label">DISTANCE</div><div class="choices"><button class="choice active" data-distance="10"><b>10 METRES</b><small>Training distance</small></button><button class="choice" data-distance="25"><b>25 METRES</b><small>Controlled precision</small></button><button class="choice" data-distance="50"><b>50 METRES</b><small>Advanced range</small></button><button class="choice" data-distance="100"><b>100 METRES</b><small>Long-range test</small></button></div>
  <div class="section-label">WEAPON SETUP</div><div class="choices compact" id="weaponChoices"><button class="choice active" data-weapon="pistol"><b>SPORT PISTOL</b><small>Quick handling</small></button><button class="choice" data-weapon="double"><b>DOUBLE BARREL</b><small>Wide twin muzzle</small></button><button class="choice" data-weapon="rifle"><b>AK-STYLE RIFLE</b><small>Sport rifle profile</small></button><button class="choice" data-weapon="sniper"><b>PRECISION RIFLE</b><small>Long optic profile</small></button><button class="choice" data-weapon="quiet"><b>SUPPRESSED RIFLE</b><small>Low-noise game mode</small></button></div>
@@ -80,7 +111,7 @@ box(18,.3,62,floorMat,0,-.18,-19);box(18,.3,62,floorMat,0,7.1,-19);
 box(.35,7.2,62,wallMat,-9,3.45,-19);box(.35,7.2,62,wallMat,9,3.45,-19);box(18,7.2,.4,wallMat,0,3.45,-49);
 for(let z=4;z>-48;z-=4){box(17.7,.025,.045,trimMat,0,-.015,z);box(.04,.02,60,trimMat,-4.5,-.005,-19);box(.04,.02,60,trimMat,4.5,-.005,-19)}
 for(let z=1;z>-45;z-=7){box(.16,5.8,.16,darkMat,-8.7,3.2,z);box(.16,5.8,.16,darkMat,8.7,3.2,z);box(17.5,.13,.18,trimMat,0,6.75,z)}
-for(let i=0;i<6;i++){let z=1-i*8;const lamp=new THREE.RectAreaLight(0xbfeaff,5,3,.7);lamp.position.set(0,6.8,z);lamp.rotation.x=Math.PI/2;scene.add(lamp);box(3.2,.08,.85,mat(0xb8e9f2,.25),0,6.88,z)}
+for(let i=0;i<6;i++){let z=1-i*8;const lamp=new THREE.PointLight(0xbfeaff,5,13,2);lamp.position.set(0,6.35,z);scene.add(lamp);const panel=box(3.2,.08,.85,mat(0xb8e9f2,.25),0,6.88,z);panel.material.emissive=new THREE.Color(0x6ba9bd);panel.material.emissiveIntensity=.65}
 // Far wall acoustic panels and lane architecture.
 for(let x=-7.5;x<=7.5;x+=1.5){box(1.25,4.8,.08,darkMat,x,3.7,-48.72);box(1.18,.035,.09,trimMat,x,1.25,-48.62)}
 // Backlit range signage
@@ -151,7 +182,23 @@ function selectWeapon(kind){
  Object.entries(weaponModels).forEach(([k,g])=>g.visible=k===kind);
  $('modeLabel').textContent=$('modeLabel').textContent.split(' · ')[0]+' · '+selectedDistance+' M · '+({pistol:'SPORT PISTOL',double:'DOUBLE BARREL',rifle:'AK-STYLE',sniper:'PRECISION RIFLE',quiet:'SUPPRESSED'}[kind]);
 }
-document.querySelectorAll('[data-weapon]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-weapon]').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectWeapon(b.dataset.weapon)}));
+
+const previewNames={pistol:'SPORT PISTOL',double:'DOUBLE BARREL',rifle:'AK-STYLE RIFLE',sniper:'PRECISION RIFLE',quiet:'SUPPRESSED RIFLE'};
+const environmentNames={indoor:'INDOOR RANGE',field:'OPEN FIELD',mountain:'MOUNTAIN RANGE',estate:'ESTATE GARDEN'};
+function updatePreview(){
+ const scenePreview=$('previewScene');scenePreview.className='preview-scene '+selectedEnvironment;
+ const svgByWeapon={
+ pistol:'<path d="M22 35 L218 35 L238 48 L238 62 L90 62 L78 92 L42 92 L54 60 L22 60Z" fill="#35434b" stroke="#9fb3ba" stroke-width="4"/><path d="M100 62 L150 62 L165 112 L119 112Z" fill="#151f25" stroke="#6d7d84" stroke-width="3"/><path d="M35 27 L210 27 L210 35 L35 35Z" fill="#84949a"/>',
+ double:'<path d="M20 38 L250 38 L260 50 L260 65 L75 65 L64 100 L30 100 L43 65 L20 65Z" fill="#303b40" stroke="#9fb3ba" stroke-width="4"/><path d="M215 42 L340 42 L340 55 L215 55Z M215 60 L340 60 L340 73 L215 73Z" fill="#7b8d95"/><path d="M100 65 L150 65 L166 112 L120 112Z" fill="#151f25"/>',
+ rifle:'<path d="M10 40 L200 40 L230 30 L275 30 L275 43 L350 43 L350 58 L260 58 L245 70 L110 70 L100 104 L64 104 L75 70 L10 70Z" fill="#28343a" stroke="#9fb3ba" stroke-width="4"/><path d="M115 70 L165 70 L176 114 L130 114Z" fill="#171f23"/><path d="M20 30 L205 30 L205 40 L20 40Z" fill="#82939a"/>',
+ sniper:'<path d="M8 43 L250 43 L250 50 L355 50 L355 64 L250 64 L235 72 L90 72 L80 105 L48 105 L58 72 L8 72Z" fill="#29343b" stroke="#a5bac2" stroke-width="4"/><path d="M110 72 L160 72 L174 114 L126 114Z" fill="#131c21"/><rect x="150" y="18" width="92" height="20" rx="7" fill="#687a83" stroke="#c1d3d9" stroke-width="3"/><path d="M165 18 L165 38 M228 18 L228 38" stroke="#c1d3d9" stroke-width="3"/>',
+ quiet:'<path d="M12 42 L210 42 L235 34 L280 34 L280 47 L355 47 L355 61 L280 61 L250 72 L100 72 L90 105 L54 105 L66 72 L12 72Z" fill="#29363d" stroke="#9fb3ba" stroke-width="4"/><path d="M280 42 L355 42 L355 66 L280 66Z" fill="#121c22" stroke="#7c8c94" stroke-width="3"/><path d="M112 72 L162 72 L175 114 L127 114Z" fill="#151f25"/>'
+ };
+ $('previewGun').innerHTML='<svg viewBox="0 0 360 120" aria-label="'+previewNames[selectedWeapon]+' preview">'+svgByWeapon[selectedWeapon]+'</svg>';
+ $('previewCaption').textContent=environmentNames[selectedEnvironment]+' · '+previewNames[selectedWeapon];
+ $('previewBadge')?.remove();
+}
+document.querySelectorAll('[data-weapon]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-weapon]').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectWeapon(b.dataset.weapon)}));\nupdatePreview();
 // Aim state, score, and hit feedback.
 let yaw=0,pitch=0,dragging=false,lastX=0,lastY=0,score=0,shots=0,hits=0,selectedDistance=10,zoomed=false,recoil=0,toastTimer=0,shotAudio=null,masterGain=null,shotNoise=null,weaponKick=0,selectedEnvironment="indoor",selectedMode="practice",rapidElapsed=0,reticleVisible=true,roundRemaining=45,roundActive=false,hitStreak=0,targetPulses=[],soundLevel=.75,aimSensitivity=.0042;
 function playShot(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!shotAudio)shotAudio=new AC();if(shotAudio.state==='suspended')shotAudio.resume();const t=shotAudio.currentTime;
@@ -182,7 +229,7 @@ $('reset').addEventListener('click',()=>{yaw=0;pitch=0;updateView();});
 const aimSurface=$('aimSurface');aimSurface.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;aimSurface.setPointerCapture(e.pointerId)});
 aimSurface.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*aimSensitivity;pitch-=dy*aimSensitivity*.83;pitch=THREE.MathUtils.clamp(pitch,-1.0,.9);updateView()});
 function stopDrag(){dragging=false}aimSurface.addEventListener('pointerup',stopDrag);aimSurface.addEventListener('pointercancel',stopDrag);
-$('levelMenu').addEventListener('click',()=>{$('intro').classList.remove('hidden');$('start').textContent='RESUME RANGE';});$('start').addEventListener('click',()=>{$('intro').classList.add('hidden');$('start').textContent='ENTER THE RANGE';updateView();setActivity();});
+$('levelMenu').addEventListener('click',()=>{$('intro').classList.remove('hidden');$('start').textContent='RESUME RANGE';updatePreview();$('intro').scrollTop=0;});$('start').addEventListener('click',()=>{$('intro').classList.add('hidden');$('start').textContent='ENTER THE RANGE';updateView();setActivity();});
 function makeEnvironment(kind){
  const g=new THREE.Group();scene.add(g);
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,180),mat(kind==='mountain'?0x6c7569:kind==='estate'?0x48634b:0x65734e,.96));ground.rotation.x=-Math.PI/2;ground.position.y=-.24;ground.receiveShadow=true;g.add(ground);
@@ -206,7 +253,8 @@ function selectEnvironment(kind){
  const p=palettes[kind];scene.background=new THREE.Color(p[0]);scene.fog=new THREE.Fog(p[1],p[2],p[3]);
  $('modeLabel').textContent=({indoor:'INDOOR RANGE',field:'OPEN FIELD',mountain:'MOUNTAIN RANGE',estate:'ESTATE GARDEN'}[kind])+' · '+selectedDistance+' M';
 }
-document.querySelectorAll('[data-env]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-env]').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectEnvironment(b.dataset.env)}));
+document.querySelectorAll('[data-env]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-env]').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectEnvironment(b.dataset.env)}));\ndocument.querySelectorAll('[data-weapon]').forEach(b=>b.addEventListener('click',updatePreview));
+document.querySelectorAll('[data-env]').forEach(b=>b.addEventListener('click',updatePreview));
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectedMode=b.dataset.mode;}));
 function finishRound(){
  roundActive=false;$('roundStatus').classList.remove('active');
