@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07111d"><meta name="description" content="AIM & HIT — a first-person 3D precision shooting range.">
+<title>AIM & HIT — Precision Range</title>
+<style>
+:root{color-scheme:dark;--cyan:#5de1f2;--gold:#ffc76a;--panel:rgba(7,17,29,.78);--line:rgba(133,204,222,.2)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111d;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:#eef8fb;touch-action:none}
+#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;outline:none}
+.hud{position:fixed;inset:0;pointer-events:none;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-top:12px}
+.brand{font-size:12px;letter-spacing:.24em;font-weight:900;color:#dffaff;text-shadow:0 2px 12px #000}.brand span{color:var(--cyan)}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px;backdrop-filter:blur(12px);box-shadow:0 8px 24px #0005}
+.stats{display:flex;gap:7px}.stat{min-width:70px;text-align:center}.stat small{display:block;font-size:9px;letter-spacing:.15em;color:#8eabb7}.stat strong{font-size:19px;font-variant-numeric:tabular-nums}
+.mode{position:absolute;top:78px;left:14px;font-size:11px;color:#a8c4cf;letter-spacing:.12em}
+.center-reticle{position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%);opacity:.9}
+.center-reticle:before,.center-reticle:after{content:"";position:absolute;background:#d9fbff;box-shadow:0 0 7px #50d9ed}
+.center-reticle:before{width:1px;height:30px;left:14px;top:0}.center-reticle:after{height:1px;width:30px;top:14px;left:0}
+.reticle-dot{position:absolute;width:4px;height:4px;border:1px solid #fff;border-radius:50%;left:13px;top:13px}
+.bottom{position:absolute;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.hint{max-width:190px;color:#a9c3cc;font-size:10px;line-height:1.45;text-shadow:0 2px 5px #000}
+.controls{display:flex;align-items:flex-end;gap:10px;pointer-events:auto}
+.control{border:1px solid var(--line);background:rgba(8,22,35,.84);color:#eafaff;border-radius:18px;backdrop-filter:blur(12px);font:700 11px inherit;letter-spacing:.1em;padding:12px 15px;min-height:48px;box-shadow:0 8px 24px #0006}
+.control:active{transform:scale(.97)}.fire{width:76px;height:76px;border-radius:50%;border:2px solid rgba(255,199,106,.8);background:radial-gradient(circle at 35% 30%,#ffdf9c,#b66b24 75%);color:#1c1208;font-size:12px;font-weight:1000;letter-spacing:.1em;box-shadow:0 0 0 6px #ffc76a20,0 8px 30px #0008}
+.control-stack{display:flex;flex-direction:column;gap:8px}.control.small{min-height:38px;padding:9px 12px;font-size:10px}
+.toast{position:absolute;top:23%;left:50%;transform:translate(-50%,-8px);opacity:0;transition:.18s ease;background:#071723eF;border:1px solid #65dce9a0;border-radius:16px;padding:12px 20px;text-align:center;min-width:130px;box-shadow:0 10px 30px #0008}
+.toast.show{opacity:1;transform:translate(-50%,0)}.toast b{display:block;color:var(--gold);font-size:27px}.toast span{font-size:10px;letter-spacing:.16em;color:#b9d5de}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,#06111ad9,#06111a9c);backdrop-filter:blur(10px);z-index:5}
+.dialog{width:min(440px,100%);border:1px solid #8ad8e52e;border-radius:24px;background:linear-gradient(145deg,#142b3bF2,#081521F5);padding:25px;box-shadow:0 24px 80px #000a}
+.eyebrow{font-size:10px;letter-spacing:.24em;color:var(--cyan);font-weight:800}.dialog h1{font-size:34px;line-height:1;margin:12px 0 10px;letter-spacing:-.04em}.dialog p{color:#a9c2cc;font-size:13px;line-height:1.6}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px 0}
+.choice{padding:14px 12px;text-align:left;border-radius:14px;background:#ffffff08;border:1px solid #9bd5e526;color:#eafaff}.choice.active{border-color:#5de1f2;background:#5de1f214}.choice b{display:block;font-size:12px}.choice small{display:block;margin-top:4px;color:#9db8c2;font-size:10px}
+.start{width:100%;border:0;border-radius:14px;padding:16px;background:linear-gradient(100deg,#67e3ef,#a1f0e1);color:#06202a;font-weight:1000;letter-spacing:.15em}
+.hidden{display:none!important}
+@media(max-width:520px){.stats{gap:5px}.stat{min-width:57px;padding:7px 8px}.stat strong{font-size:17px}.mode{top:76px}.hint{max-width:130px;font-size:9px}.control{padding:10px 11px}.fire{width:72px;height:72px}.bottom{left:10px;right:10px}.brand{font-size:10px}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div class="hud" id="hud">
+ <div class="topbar"><div class="pill brand">AIM <span>&</span> HIT <div style="font-size:8px;color:#8faeba;letter-spacing:.18em;margin-top:4px">PRECISION RANGE</div></div>
+ <div class="stats"><div class="pill stat"><small>SCORE</small><strong id="score">0000</strong></div><div class="pill stat"><small>SHOTS</small><strong id="shots">0</strong></div><div class="pill stat"><small>ACCURACY</small><strong id="accuracy">—</strong></div></div></div>
+ <div class="mode" id="modeLabel">INDOOR RANGE · 10 M</div>
+ <div class="center-reticle"><div class="reticle-dot"></div></div>
+ <div class="toast" id="toast"><b id="toastScore">+100</b><span id="toastText">INNER RING</span></div>
+ <div class="bottom"><div class="hint" id="hint">DRAG TO LOOK AROUND<br>Tap FIRE to take a shot</div>
+ <div class="controls"><div class="control-stack"><button class="control small" id="zoom">SCOPE 1×</button><button class="control small" id="reset">RECENTER</button></div><button class="fire" id="fire">FIRE</button></div></div>
+</div>
+<div class="overlay" id="intro"><div class="dialog">
+ <div class="eyebrow">AIM & HIT · FIELD TEST 01</div><h1>Own the<br>perfect shot.</h1>
+ <p>A fully 3D precision range. Look around, settle your sights and place each shot. Score is calculated from the exact point of impact — the closer to the centre, the higher the reward.</p>
+ <div class="choices"><button class="choice active" data-distance="10"><b>10 METRES</b><small>Training distance</small></button><button class="choice" data-distance="25"><b>25 METRES</b><small>Controlled precision</small></button><button class="choice" data-distance="50"><b>50 METRES</b><small>Advanced range</small></button><button class="choice" data-distance="100"><b>100 METRES</b><small>Long-range test</small></button></div>
+ <button class="start" id="start">ENTER THE RANGE</button>
+ </div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const mount=document.querySelector('#game'),$=id=>document.getElementById(id);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x91a8b4);scene.fog=new THREE.Fog(0x91a8b4,24,75);
+const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.05,180);camera.position.set(0,1.68,5.5);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;mount.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xc8e8ff,0x27313b,2.0));
+const key=new THREE.DirectionalLight(0xffe2bc,3.0);key.position.set(-5,9,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
+const fill=new THREE.PointLight(0x54c9e8,18,30);fill.position.set(0,4,-12);scene.add(fill);
+function mat(color,rough=.65,metal=0){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal})}
+const floorMat=mat(0x34434a,.88),wallMat=mat(0x596a70),darkMat=mat(0x172832,.5,.35),trimMat=mat(0x9aaeb1,.36,.55);
+function box(w,h,d,m,x,y,z,parent=scene){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+box(18,.3,62,floorMat,0,-.18,-19);box(18,.3,62,floorMat,0,7.1,-19);
+box(.35,7.2,62,wallMat,-9,3.45,-19);box(.35,7.2,62,wallMat,9,3.45,-19);box(18,7.2,.4,wallMat,0,3.45,-49);
+for(let z=4;z>-48;z-=4){box(17.7,.025,.045,trimMat,0,-.015,z);box(.04,.02,60,trimMat,-4.5,-.005,-19);box(.04,.02,60,trimMat,4.5,-.005,-19)}
+for(let z=1;z>-45;z-=7){box(.16,5.8,.16,darkMat,-8.7,3.2,z);box(.16,5.8,.16,darkMat,8.7,3.2,z);box(17.5,.13,.18,trimMat,0,6.75,z)}
+for(let i=0;i<6;i++){let z=1-i*8;const lamp=new THREE.RectAreaLight(0xbfeaff,5,3,.7);lamp.position.set(0,6.8,z);lamp.rotation.x=Math.PI/2;scene.add(lamp);box(3.2,.08,.85,mat(0xb8e9f2,.25),0,6.88,z)}
+// Far wall acoustic panels and lane architecture.
+for(let x=-7.5;x<=7.5;x+=1.5){box(1.25,4.8,.08,darkMat,x,3.7,-48.72);box(1.18,.035,.09,trimMat,x,1.25,-48.62)}
+// Backlit range signage
+const sign=box(6,.8,.15,mat(0x102632,.35,.25),0,5.8,-48.55);
+function makeTarget(x,y,z,scale=1){
+ const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(scale);scene.add(g);
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(1.14,1.14,.13,64),mat(0x222c32,.4,.35));base.rotation.x=Math.PI/2;base.castShadow=true;g.add(base);
+ const disc=new THREE.Mesh(new THREE.CircleGeometry(1.08,64),mat(0xe9e6dc,.7));disc.position.z=.075;g.add(disc);
+ const rings=[{r:.86,c:0x17242c},{r:.66,c:0xe5e8e5},{r:.46,c:0x17242c},{r:.27,c:0xe5e8e5},{r:.105,c:0xd74b38}];
+ for(const r of rings){const t=new THREE.Mesh(new THREE.TorusGeometry(r.r,.045,10,64),mat(r.c,.5));t.position.z=.095;g.add(t)}
+ const core=new THREE.Mesh(new THREE.CircleGeometry(.075,32),mat(0xffd27d,.35));core.position.z=.102;g.add(core);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(1.14,.045,10,64),mat(0x94a9ae,.3,.6));rim.position.z=.04;g.add(rim);
+ g.userData={radius:1.08,active:true};return g;
+}
+const targets=[makeTarget(-3.4,2.5,-19,.95),makeTarget(0,2.35,-22,.88),makeTarget(3.4,2.65,-20,.95),makeTarget(0,3.15,-34,.68)];
+// Target support posts and floor lane dividers.
+for(const t of targets){box(.13,1.2,.13,darkMat,t.position.x,Math.max(.65,t.position.y-1.6),t.position.z-.08);box(1.3,.12,.5,darkMat,t.position.x,.16,t.position.z)}
+for(let x of [-6,-2,2,6])box(.035,.02,48,trimMat,x,.015,-19);
+// Camera-attached, detailed first-person forearm, glove and pistol.
+const weapon=new THREE.Group();camera.add(weapon);weapon.position.set(.38,-.34,-.62);
+const gunMetal=mat(0x202b32,.28,.82),gunEdge=mat(0x647780,.24,.8),rubber=mat(0x10191e,.82),skin=mat(0x9b684d,.85),glove=mat(0x252f35,.9);
+const arm=new THREE.Mesh(new THREE.CylinderGeometry(.105,.14,.52,18),skin);arm.rotation.x=-.72;arm.position.set(-.02,-.23,-.02);weapon.add(arm);
+const cuff=new THREE.Mesh(new THREE.CylinderGeometry(.145,.145,.12,18),glove);cuff.rotation.x=-.72;cuff.position.set(-.02,-.12,-.12);weapon.add(cuff);
+const hand=new THREE.Mesh(new THREE.BoxGeometry(.2,.19,.27),skin);hand.position.set(0,-.12,-.28);hand.rotation.x=-.18;weapon.add(hand);
+const slide=box(.22,.16,.56,gunMetal,0,.02,-.43,weapon);slide.castShadow=false;
+const topRail=box(.12,.035,.49,gunEdge,0,.112,-.43,weapon);
+const muzzle=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.025,24),rubber);muzzle.rotation.x=Math.PI/2;muzzle.position.set(0,.02,-.72);weapon.add(muzzle);
+const barrel=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.28,20),gunMetal);barrel.rotation.x=Math.PI/2;barrel.position.set(0,.025,-.67);weapon.add(barrel);
+const grip=box(.17,.34,.2,rubber,0,-.2,-.26,weapon);grip.rotation.x=-.2;
+for(let i=0;i<3;i++)box(.18,.025,.025,gunEdge,0,-.2-i*.065,-.37,weapon);
+const sightFront=box(.035,.055,.035,gunEdge,0,.13,-.68,weapon);const sightRear=box(.1,.045,.035,gunEdge,0,.13,-.2,weapon);
+const triggerGuard=new THREE.Mesh(new THREE.TorusGeometry(.075,.012,8,24,Math.PI),gunEdge);triggerGuard.position.set(0,-.12,-.4);triggerGuard.rotation.x=Math.PI/2;weapon.add(triggerGuard);
+const flash=new THREE.Mesh(new THREE.ConeGeometry(.12,.34,16),new THREE.MeshBasicMaterial({color:0xffd18a,transparent:true,opacity:.85}));flash.rotation.x=-Math.PI/2;flash.position.set(0,.02,-.93);flash.visible=false;weapon.add(flash);
+// Aim state, score, and hit feedback.
+let yaw=0,pitch=0,dragging=false,lastX=0,lastY=0,score=0,shots=0,hits=0,selectedDistance=10,zoomed=false,recoil=0,toastTimer=0;
+const raycaster=new THREE.Raycaster();const clock=new THREE.Clock();
+function updateView(){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch}
+function toast(points,label){$('toastScore').textContent=points>0?'+'+points:'MISS';$('toastText').textContent=label;$('toast').classList.add('show');toastTimer=1.1}
+function updateStats(){$('score').textContent=String(score).padStart(4,'0');$('shots').textContent=shots;$('accuracy').textContent=shots?Math.round(hits/shots*100)+'%':'—'}
+function setDistance(d){selectedDistance=d;const scale=10/d;targets.forEach((t,i)=>{const z=[-19,-22,-20,-34][i]*(d/10)**.42;t.position.z=z;t.scale.setScalar([.95,.88,.95,.68][i]*Math.max(.48,Math.min(1,scale**.23)));t.position.x=[-3.4,0,3.4,0][i]*(d/10)**.18;t.position.y=[2.5,2.35,2.65,3.15][i]});$('modeLabel').textContent='INDOOR RANGE · '+d+' M';}
+document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.choice').forEach(x=>x.classList.remove('active'));b.classList.add('active');setDistance(+b.dataset.distance)}));
+function shoot(){if($('intro').classList.contains('hidden')===false)return;shots++;flash.visible=true;setTimeout(()=>flash.visible=false,65);recoil=.12;
+ raycaster.setFromCamera(new THREE.Vector2(0,0),camera);const hitsList=raycaster.intersectObjects(targets,true);let hit=null;
+ for(const h of hitsList){let p=h.object;while(p&&!p.userData.radius)p=p.parent;if(p&&p.userData.radius){hit={intersection:h,group:p};break}}
+ if(hit){const local=hit.group.worldToLocal(hit.intersection.point.clone());const r=Math.sqrt(local.x*local.x+local.y*local.y)/hit.group.userData.radius;let pts=0,label='OUTER RING';if(r<.105){pts=100;label='BULLSEYE'}else if(r<.25){pts=80;label='INNER RING'}else if(r<.44){pts=60;label='GREAT SHOT'}else if(r<.63){pts=40;label='GOOD SHOT'}else if(r<.82){pts=20;label='ON TARGET'}else if(r<1){pts=10;label='EDGE HIT'}if(pts){score+=pts;hits++}
+ const marker=new THREE.Mesh(new THREE.SphereGeometry(.065,12,10),new THREE.MeshBasicMaterial({color:pts>=80?0xffd27d:0x54d9ec}));marker.position.copy(hit.intersection.point).add(hit.intersection.face.normal.clone().multiplyScalar(.025));scene.add(marker);setTimeout(()=>{scene.remove(marker);marker.geometry.dispose();marker.material.dispose()},900);toast(pts,label);
+ }else toast(0,'SHOT MISSED');
+ updateStats();if(navigator.vibrate)navigator.vibrate(hit?[18,25,12]:12);
+}
+$('fire').addEventListener('pointerdown',e=>{e.preventDefault();shoot()});
+$('zoom').addEventListener('click',()=>{zoomed=!zoomed;camera.fov=zoomed?38:66;camera.updateProjectionMatrix();$('zoom').textContent=zoomed?'SCOPE 2×':'SCOPE 1×'});
+$('reset').addEventListener('click',()=>{yaw=0;pitch=0;updateView();});
+renderer.domElement.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;dragging=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.0042;pitch-=dy*.0035;pitch=THREE.MathUtils.clamp(pitch,-1.0,.9);updateView()});
+function stopDrag(){dragging=false}renderer.domElement.addEventListener('pointerup',stopDrag);renderer.domElement.addEventListener('pointercancel',stopDrag);
+$('start').addEventListener('click',()=>{$('intro').classList.add('hidden');updateView();});
+function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize);
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(recoil>0){recoil=Math.max(0,recoil-dt*.8);weapon.position.z=-.62+recoil*.65;weapon.rotation.x=-recoil*.45}else{weapon.position.z=THREE.MathUtils.lerp(weapon.position.z,-.62,dt*8);weapon.rotation.x=THREE.MathUtils.lerp(weapon.rotation.x,0,dt*8)}
+ if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('toast').classList.remove('show')}
+ renderer.render(scene,camera)}
+setDistance(10);updateStats();animate();
+</script>
+</body></html>
