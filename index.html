@@ -88,11 +88,13 @@ function makeTarget(x,y,z,scale=1){
  for(const r of rings){const t=new THREE.Mesh(new THREE.TorusGeometry(r.r,.045,10,64),mat(r.c,.5));t.position.z=.095;g.add(t)}
  const core=new THREE.Mesh(new THREE.CircleGeometry(.075,32),mat(0xffd27d,.35));core.position.z=.102;g.add(core);
  const rim=new THREE.Mesh(new THREE.TorusGeometry(1.14,.045,10,64),mat(0x94a9ae,.3,.6));rim.position.z=.04;g.add(rim);
+ // Portable freestanding target stand, attached to the board so it follows every activity.
+ const post=new THREE.Mesh(new THREE.BoxGeometry(.12,2.35,.12),mat(0x34434a,.7,.25));post.position.set(0,-1.25,-.16);g.add(post);
+ const foot=new THREE.Mesh(new THREE.BoxGeometry(1.05,.12,.62),mat(0x202c32,.6,.3));foot.position.set(0,-2.42,-.12);g.add(foot);
  g.userData={radius:1.08,active:true};return g;
 }
 const targets=[makeTarget(-3.4,2.5,-19,.95),makeTarget(0,2.35,-22,.88),makeTarget(3.4,2.65,-20,.95),makeTarget(0,3.15,-34,.68)];targets.forEach(t=>t.userData.baseScale=t.scale.x);
-// Target support posts and floor lane dividers.
-for(const t of targets){box(.13,1.2,.13,darkMat,t.position.x,Math.max(.65,t.position.y-1.6),t.position.z-.08);box(1.3,.12,.5,darkMat,t.position.x,.16,t.position.z)}
+// Target stands are attached to each board, so they remain visible in every environment.
 for(let x of [-6,-2,2,6])box(.035,.02,48,trimMat,x,.015,-19);
 const indoorEnvironmentObjects=scene.children.slice(indoorEnvironmentStart).filter(o=>!targets.includes(o));
 // Camera-attached first-person hand and selectable sport-game weapon models.
@@ -179,9 +181,12 @@ function makeEnvironment(kind){
  const hillMat=mat(kind==='mountain'?0x596a70:0x526b4e,1),treeMat=mat(0x294b39,1),trunkMat=mat(0x554638,1),houseMat=mat(0xc1b9a4,.9);
  function hill(x,y,z,sx,sy,sz){const h=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),hillMat);h.position.set(x,y,z);h.scale.set(sx,sy,sz);g.add(h)}
  function tree(x,z,size=1){const tr=new THREE.Mesh(new THREE.CylinderGeometry(.12*size,.18*size,1.5*size,8),trunkMat);tr.position.set(x,.55*size,z);g.add(tr);const crown=new THREE.Mesh(new THREE.ConeGeometry(.8*size,2.2*size,9),treeMat);crown.position.set(x,1.9*size,z);g.add(crown)}
- if(kind==='field'){for(let i=0;i<9;i++)hill(-45+i*11,3+(i%3)*1.5,-52-(i%2)*14,10,5,15);for(let i=0;i<20;i++)tree(-18+(i%5)*9,-8-Math.floor(i/5)*10,.7+(i%3)*.18)}
- if(kind==='mountain'){for(let i=0;i<9;i++)hill(-55+i*14,10+(i%3)*5,-55-(i%2)*18,16,17+(i%3)*5,13);for(let i=0;i<12;i++)tree(-17+(i%6)*7,-5-Math.floor(i/6)*12,.8)}
- if(kind==='estate'){const home=new THREE.Mesh(new THREE.BoxGeometry(18,6,5),houseMat);home.position.set(0,2.8,-40);g.add(home);const roof=new THREE.Mesh(new THREE.ConeGeometry(12,4,4),mat(0x4b5354,.8));roof.rotation.y=Math.PI/4;roof.scale.set(1,.45,.55);roof.position.set(0,7.2,-40);g.add(roof);for(let x of [-6,-2,2,6]){const win=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.8,.08),mat(0x253c49,.3));win.position.set(x,3,-37.4);g.add(win)}for(let i=0;i<12;i++)tree(-18+(i%6)*7,-8-Math.floor(i/6)*11,.8)}
+ function fence(x1,x2,z){for(let x=x1;x<=x2;x+=3){const p=new THREE.Mesh(new THREE.BoxGeometry(.12,1.25,.12),trunkMat);p.position.set(x,.58,z);g.add(p)}for(const y of [.42,1]){const rail=new THREE.Mesh(new THREE.BoxGeometry(x2-x1, .09,.1),trunkMat);rail.position.set((x1+x2)/2,y,z);g.add(rail)}}
+ const sun=new THREE.Mesh(new THREE.SphereGeometry(4,18,12),new THREE.MeshBasicMaterial({color:0xffe6b2}));sun.position.set(34,34,-92);g.add(sun);
+ for(let i=0;i<5;i++){const cloud=new THREE.Mesh(new THREE.SphereGeometry(1,12,10),new THREE.MeshBasicMaterial({color:0xf0f6f4,transparent:true,opacity:.62}));cloud.position.set(-38+i*19,23+(i%2)*5,-82-(i%3)*8);cloud.scale.set(7,1.5,2.8);g.add(cloud)}
+ if(kind==='field'){for(let i=0;i<9;i++)hill(-45+i*11,3+(i%3)*1.5,-52-(i%2)*14,10,5,15);for(let i=0;i<20;i++)tree(-18+(i%5)*9,-8-Math.floor(i/5)*10,.7+(i%3)*.18);fence(-25,25,-13);}
+ if(kind==='mountain'){for(let i=0;i<9;i++)hill(-55+i*14,10+(i%3)*5,-55-(i%2)*18,16,17+(i%3)*5,13);for(let i=0;i<12;i++)tree(-17+(i%6)*7,-5-Math.floor(i/6)*12,.8);hill(0,2,-82,52,9,18);}
+ if(kind==='estate'){fence(-24,24,-12);const home=new THREE.Mesh(new THREE.BoxGeometry(18,6,5),houseMat);home.position.set(0,2.8,-40);g.add(home);const roof=new THREE.Mesh(new THREE.ConeGeometry(12,4,4),mat(0x4b5354,.8));roof.rotation.y=Math.PI/4;roof.scale.set(1,.45,.55);roof.position.set(0,7.2,-40);g.add(roof);for(let x of [-6,-2,2,6]){const win=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.8,.08),mat(0x253c49,.3));win.position.set(x,3,-37.4);g.add(win)}for(let i=0;i<12;i++)tree(-18+(i%6)*7,-8-Math.floor(i/6)*11,.8)}
  return g;
 }
 const outdoorEnvironments={field:makeEnvironment('field'),mountain:makeEnvironment('mountain'),estate:makeEnvironment('estate')};
