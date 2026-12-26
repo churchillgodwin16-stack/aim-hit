@@ -287,5 +287,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('toast').classList.remove('show','round-end')}
  renderer.render(scene,camera)}
 setDistance(10);selectWeapon('pistol');selectEnvironment('indoor');updateStats();animate();
+
+document.querySelector('#expeditionEntry')?.addEventListener('click',()=>{window.location.href='expedition.html'});
 </script>
 </body></html>
