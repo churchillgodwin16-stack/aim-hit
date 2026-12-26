@@ -13,7 +13,7 @@
 .brand{font-size:12px;letter-spacing:.24em;font-weight:900;color:#dffaff;text-shadow:0 2px 12px #000}.brand span{color:var(--cyan)}
 .pill{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px;backdrop-filter:blur(12px);box-shadow:0 8px 24px #0005}
 .stats{display:flex;gap:7px}.stat{min-width:70px;text-align:center}.stat small{display:block;font-size:9px;letter-spacing:.15em;color:#8eabb7}.stat strong{font-size:19px;font-variant-numeric:tabular-nums}
-.mode{position:absolute;top:78px;left:14px;font-size:11px;color:#a8c4cf;letter-spacing:.12em}
+.mode{position:absolute;top:78px;left:14px;font-size:11px;color:#a8c4cf;letter-spacing:.12em}.round-status{position:absolute;top:103px;left:14px;display:none;align-items:center;gap:9px;padding:7px 11px;border-radius:12px;background:#071723d9;border:1px solid #78cddd35;font-size:10px;letter-spacing:.12em;color:#d9f8fc}.round-status.active{display:flex}.round-status strong{color:var(--gold);font-size:14px}.round-track{width:76px;height:4px;background:#ffffff20;border-radius:9px;overflow:hidden}.round-track i{display:block;height:100%;width:100%;background:var(--cyan);transform-origin:left center}
 .center-reticle{position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%);opacity:.9}
 .center-reticle:before,.center-reticle:after{content:"";position:absolute;background:#d9fbff;box-shadow:0 0 7px #50d9ed}
 .center-reticle:before{width:1px;height:30px;left:14px;top:0}.center-reticle:after{height:1px;width:30px;top:14px;left:0}
@@ -25,7 +25,7 @@
 .control:active{transform:scale(.97)}.fire{width:76px;height:76px;border-radius:50%;border:2px solid rgba(255,199,106,.8);background:radial-gradient(circle at 35% 30%,#ffdf9c,#b66b24 75%);color:#1c1208;font-size:12px;font-weight:1000;letter-spacing:.1em;box-shadow:0 0 0 6px #ffc76a20,0 8px 30px #0008}
 .control-stack{display:flex;flex-direction:column;gap:8px}.settings-row{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.settings-row button{flex:1;min-width:105px}.section-label{font-size:9px;letter-spacing:.18em;color:#75dce9;font-weight:900;margin:14px 0 7px}.choices.compact{margin:8px 0 14px}.choices.compact .choice{padding:10px}.choice small{line-height:1.35}.menu-note{font-size:10px;color:#91aeba;margin:8px 0}.control.small{min-height:38px;padding:9px 12px;font-size:10px}
 .toast{position:absolute;top:23%;left:50%;transform:translate(-50%,-8px);opacity:0;transition:.18s ease;background:#071723eF;border:1px solid #65dce9a0;border-radius:16px;padding:12px 20px;text-align:center;min-width:130px;box-shadow:0 10px 30px #0008}
-.toast.show{opacity:1;transform:translate(-50%,0)}.toast b{display:block;color:var(--gold);font-size:27px}.toast span{font-size:10px;letter-spacing:.16em;color:#b9d5de}
+.toast.show{opacity:1;transform:translate(-50%,0)}.toast b{display:block;color:var(--gold);font-size:27px}.toast.round-end{border-color:#ffc76a99}.toast.round-end b{font-size:22px}.toast span{font-size:10px;letter-spacing:.16em;color:#b9d5de}
 .overlay{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,#06111ad9,#06111a9c);backdrop-filter:blur(10px);z-index:5}
 .dialog{width:min(440px,100%);border:1px solid #8ad8e52e;border-radius:24px;background:linear-gradient(145deg,#142b3bF2,#081521F5);padding:25px;box-shadow:0 24px 80px #000a}
 .eyebrow{font-size:10px;letter-spacing:.24em;color:var(--cyan);font-weight:800}.dialog h1{font-size:34px;line-height:1;margin:12px 0 10px;letter-spacing:-.04em}.dialog p{color:#a9c2cc;font-size:13px;line-height:1.6}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px 0}
@@ -41,7 +41,7 @@
 <div class="hud" id="hud">
  <div class="topbar"><div class="pill brand">AIM <span>&</span> HIT <div style="font-size:8px;color:#8faeba;letter-spacing:.18em;margin-top:4px">PRECISION RANGE</div></div>
  <button class="control small level-menu" id="levelMenu">LEVELS</button><div class="stats"><div class="pill stat"><small>SCORE</small><strong id="score">0000</strong></div><div class="pill stat"><small>SHOTS</small><strong id="shots">0</strong></div><div class="pill stat"><small>ACCURACY</small><strong id="accuracy">—</strong></div></div></div>
- <div class="mode" id="modeLabel">INDOOR RANGE · 10 M</div>
+ <div class="mode" id="modeLabel">INDOOR RANGE · 10 M</div><div class="round-status" id="roundStatus"><span>TIME</span><strong id="roundTime">45</strong><div class="round-track"><i id="roundTrack"></i></div><span id="streak">STREAK 0</span></div>
  <div class="center-reticle"><div class="reticle-dot"></div></div>
  <div class="toast" id="toast"><b id="toastScore">+100</b><span id="toastText">INNER RING</span></div>
  <div class="bottom"><div class="hint" id="hint">DRAG TO AIM · TRACK THE TARGET<br>Tap FIRE · sound and recoil enabled</div>
@@ -90,7 +90,7 @@ function makeTarget(x,y,z,scale=1){
  const rim=new THREE.Mesh(new THREE.TorusGeometry(1.14,.045,10,64),mat(0x94a9ae,.3,.6));rim.position.z=.04;g.add(rim);
  g.userData={radius:1.08,active:true};return g;
 }
-const targets=[makeTarget(-3.4,2.5,-19,.95),makeTarget(0,2.35,-22,.88),makeTarget(3.4,2.65,-20,.95),makeTarget(0,3.15,-34,.68)];
+const targets=[makeTarget(-3.4,2.5,-19,.95),makeTarget(0,2.35,-22,.88),makeTarget(3.4,2.65,-20,.95),makeTarget(0,3.15,-34,.68)];targets.forEach(t=>t.userData.baseScale=t.scale.x);
 // Target support posts and floor lane dividers.
 for(const t of targets){box(.13,1.2,.13,darkMat,t.position.x,Math.max(.65,t.position.y-1.6),t.position.z-.08);box(1.3,.12,.5,darkMat,t.position.x,.16,t.position.z)}
 for(let x of [-6,-2,2,6])box(.035,.02,48,trimMat,x,.015,-19);
@@ -145,7 +145,7 @@ function selectWeapon(kind){
 }
 document.querySelectorAll('[data-weapon]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-weapon]').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectWeapon(b.dataset.weapon)}));
 // Aim state, score, and hit feedback.
-let yaw=0,pitch=0,dragging=false,lastX=0,lastY=0,score=0,shots=0,hits=0,selectedDistance=10,zoomed=false,recoil=0,toastTimer=0,shotAudio=null,shotNoise=null,weaponKick=0,selectedEnvironment="indoor",selectedMode="practice",rapidElapsed=0,reticleVisible=true;
+let yaw=0,pitch=0,dragging=false,lastX=0,lastY=0,score=0,shots=0,hits=0,selectedDistance=10,zoomed=false,recoil=0,toastTimer=0,shotAudio=null,shotNoise=null,weaponKick=0,selectedEnvironment="indoor",selectedMode="practice",rapidElapsed=0,reticleVisible=true,roundRemaining=45,roundActive=false,hitStreak=0,targetPulses=[];
 function playShot(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!shotAudio)shotAudio=new AC();if(shotAudio.state==='suspended')shotAudio.resume();const t=shotAudio.currentTime;
  // Temporary per-class audio signatures. Replace with licensed recorded effects in the audio-asset pass.
  const profile={pistol:[105,.19,.55,850],double:[72,.32,.82,1150],rifle:[92,.13,.48,1250],sniper:[58,.34,.95,720],quiet:[145,.09,.2,520]}[selectedWeapon];
@@ -156,14 +156,14 @@ function updateView(){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.r
 function toast(points,label){$('toastScore').textContent=points>0?'+'+points:'MISS';$('toastText').textContent=label;$('toast').classList.add('show');toastTimer=1.1}
 function updateStats(){$('score').textContent=String(score).padStart(4,'0');$('shots').textContent=shots;$('accuracy').textContent=shots?Math.round(hits/shots*100)+'%':'—'}
 function setDistance(d){selectedDistance=d;const scale=10/d;targets.forEach((t,i)=>{const z=[-19,-22,-20,-34][i]*(d/10)**.42;t.position.z=z;t.scale.setScalar([.95,.88,.95,.68][i]*Math.max(.48,Math.min(1,scale**.23)));t.position.x=[-3.4,0,3.4,0][i]*(d/10)**.18;t.position.y=[2.5,2.35,2.65,3.15][i]});$('modeLabel').textContent=({indoor:'INDOOR RANGE',field:'OPEN FIELD',mountain:'MOUNTAIN RANGE',estate:'ESTATE GARDEN'}[selectedEnvironment])+' · '+d+' M';}
-document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.choice').forEach(x=>x.classList.remove('active'));b.classList.add('active');setDistance(+b.dataset.distance)}));
-function shoot(){if($('intro').classList.contains('hidden')===false)return;shots++;playShot();flash.visible=true;setTimeout(()=>flash.visible=false,selectedWeapon==='quiet'?45:95);recoil=({pistol:.34,double:.5,rifle:.28,sniper:.62,quiet:.18}[selectedWeapon]);weaponKick=recoil;
+document.querySelectorAll('[data-distance]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-distance]').forEach(x=>x.classList.remove('active'));b.classList.add('active');setDistance(Number(b.dataset.distance))}));
+function shoot(){if($('intro').classList.contains('hidden')===false||!roundActive)return;shots++;playShot();flash.visible=true;setTimeout(()=>flash.visible=false,selectedWeapon==='quiet'?45:95);recoil=({pistol:.34,double:.5,rifle:.28,sniper:.62,quiet:.18}[selectedWeapon]);weaponKick=recoil;
  raycaster.setFromCamera(new THREE.Vector2(0,0),camera);const hitsList=raycaster.intersectObjects(targets,true);let hit=null;
  for(const h of hitsList){let p=h.object;while(p&&!p.userData.radius)p=p.parent;if(p&&p.userData.radius){hit={intersection:h,group:p};break}}
- if(hit){const local=hit.group.worldToLocal(hit.intersection.point.clone());const r=Math.sqrt(local.x*local.x+local.y*local.y)/hit.group.userData.radius;let pts=0,label='OUTER RING';if(r<.105){pts=100;label='BULLSEYE'}else if(r<.25){pts=80;label='INNER RING'}else if(r<.44){pts=60;label='GREAT SHOT'}else if(r<.63){pts=40;label='GOOD SHOT'}else if(r<.82){pts=20;label='ON TARGET'}else if(r<1){pts=10;label='EDGE HIT'}if(pts){score+=pts;hits++}
- const marker=new THREE.Mesh(new THREE.SphereGeometry(.065,12,10),new THREE.MeshBasicMaterial({color:pts>=80?0xffd27d:0x54d9ec}));marker.position.copy(hit.intersection.point).add(hit.intersection.face.normal.clone().multiplyScalar(.025));scene.add(marker);setTimeout(()=>{scene.remove(marker);marker.geometry.dispose();marker.material.dispose()},900);toast(pts,label);
+ if(hit){const local=hit.group.worldToLocal(hit.intersection.point.clone());const r=Math.sqrt(local.x*local.x+local.y*local.y)/hit.group.userData.radius;let pts=0,label='OUTER RING';if(r<.105){pts=100;label='BULLSEYE'}else if(r<.25){pts=80;label='INNER RING'}else if(r<.44){pts=60;label='GREAT SHOT'}else if(r<.63){pts=40;label='GOOD SHOT'}else if(r<.82){pts=20;label='ON TARGET'}else if(r<1){pts=10;label='EDGE HIT'}if(pts){score+=pts;hits++;hitStreak++;}else hitStreak=0;
+ const marker=new THREE.Mesh(new THREE.SphereGeometry(.065,12,10),new THREE.MeshBasicMaterial({color:pts>=80?0xffd27d:0x54d9ec}));marker.position.copy(hit.intersection.point).add(hit.intersection.face.normal.clone().multiplyScalar(.025));scene.add(marker);setTimeout(()=>{scene.remove(marker);marker.geometry.dispose();marker.material.dispose()},900);hit.group.userData.pulse=.22;targetPulses.push(hit.group);toast(pts,label);
  }else toast(0,'SHOT MISSED');
- updateStats();if(navigator.vibrate)navigator.vibrate(hit?[18,25,12]:12);
+ updateStats();$('streak').textContent='STREAK '+hitStreak;if(navigator.vibrate)navigator.vibrate(hit?[18,25,12]:12);
 }
 $('fire').addEventListener('pointerdown',e=>{e.preventDefault();shoot()});
 $('zoom').addEventListener('click',()=>{zoomed=!zoomed;camera.fov=zoomed?(selectedWeapon==='sniper'?28:38):66;camera.updateProjectionMatrix();$('zoom').textContent=zoomed?'SCOPE 2×':'SCOPE 1×'});
@@ -195,18 +195,31 @@ function selectEnvironment(kind){
 }
 document.querySelectorAll('[data-env]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-env]').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectEnvironment(b.dataset.env)}));
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectedMode=b.dataset.mode;}));
+function finishRound(){
+ roundActive=false;$('roundStatus').classList.remove('active');
+ $('toastScore').textContent='ROUND COMPLETE';$('toastText').textContent='SCORE '+score+' · ACCURACY '+(shots?Math.round(hits/shots*100):0)+'%';
+ $('toast').classList.add('show','round-end');toastTimer=4;$('fire').textContent='DONE';
+}
 function setActivity(){
- rapidElapsed=0;
+ rapidElapsed=0;roundRemaining=selectedMode==='precision'?60:45;roundActive=true;hitStreak=0;score=0;shots=0;hits=0;updateStats();$('streak').textContent='STREAK 0';$('fire').textContent='FIRE';$('toast').classList.remove('round-end');
+ const timed=selectedMode!=='practice';$('roundStatus').classList.toggle('active',timed);
  if(selectedMode==='precision'){targets.forEach((t,i)=>t.visible=i===3);targets[3].position.set(0,3.1,-46);targets[3].rotation.y=0;}
  else{targets.forEach(t=>t.visible=true);setDistance(selectedDistance);}
  $('modeLabel').textContent=({practice:'SOLO PRACTICE',rapid:'RAPID CHALLENGE',precision:'PRECISION TEST'}[selectedMode])+' · '+selectedDistance+' M';
+ $('hint').innerHTML=selectedMode==='practice'?'DRAG TO AIM · TRACK THE TARGET<br>Tap FIRE · practise at your pace':'DRAG TO AIM · BE PRECISE<br>Complete the timed round before time runs out';
+ $('roundTime').textContent=roundRemaining;$('roundTrack').style.transform='scaleX(1)';
 }
 function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize);
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
- if(selectedMode==='rapid'&&!$('intro').classList.contains('hidden'))rapidElapsed=0;
- if(selectedMode==='rapid'&&$('intro').classList.contains('hidden')){rapidElapsed+=dt;if(rapidElapsed>2.25){rapidElapsed=0;targets.forEach((t,i)=>{const a=-.95+i*.62+(Math.random()-.5)*.24,r=18+Math.random()*8;t.position.set(Math.sin(a)*r,2.1+Math.random()*1.8,-Math.cos(a)*r);t.rotation.y=a;});}}
+ if(roundActive&&selectedMode!=='practice'&&$('intro').classList.contains('hidden')){
+  roundRemaining=Math.max(0,roundRemaining-dt);$('roundTime').textContent=Math.ceil(roundRemaining);$('roundTrack').style.transform='scaleX('+roundRemaining/(selectedMode==='precision'?60:45)+')';
+  if(roundRemaining<=0)finishRound();
+ }
+ if(selectedMode==='rapid'&&roundActive&&$('intro').classList.contains('hidden')){rapidElapsed+=dt;if(rapidElapsed>2.25){rapidElapsed=0;targets.forEach((t,i)=>{const a=-1.08+i*.72+(Math.random()-.5)*.3,r=17+Math.random()*12;t.position.set(Math.sin(a)*r,2+Math.random()*2.1,-Math.cos(a)*r);t.rotation.y=Math.atan2(camera.position.x-t.position.x,camera.position.z-t.position.z);});}}
+ for(let i=targetPulses.length-1;i>=0;i--){const t=targetPulses[i];t.userData.pulse=Math.max(0,t.userData.pulse-dt);const p=1+t.userData.pulse*1.5;t.scale.setScalar(t.userData.baseScale*p);if(t.userData.pulse<=0)targetPulses.splice(i,1);}
+ 
  weapon.position.y=-.40+Math.sin(clock.elapsedTime*1.7)*.008;if(recoil>0){recoil=Math.max(0,recoil-dt*1.35);weapon.position.z=-.82+recoil*.95;weapon.rotation.x=-recoil*.62}else{weapon.position.z=THREE.MathUtils.lerp(weapon.position.z,-.82,dt*8);weapon.rotation.x=THREE.MathUtils.lerp(weapon.rotation.x,0,dt*8)}
- if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('toast').classList.remove('show')}
+ if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('toast').classList.remove('show','round-end')}
  renderer.render(scene,camera)}
 setDistance(10);selectWeapon('pistol');selectEnvironment('indoor');updateStats();animate();
 </script>
