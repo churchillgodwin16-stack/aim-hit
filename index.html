@@ -95,7 +95,7 @@
  <p class="menu-note">Aim by dragging the scene. Hide the crosshair for a clean sight picture. Sound and weapon effects are game simulations.</p>
  <button class="start" id="start">ENTER THE RANGE</button>
  </div></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -285,7 +285,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
   roundRemaining=Math.max(0,roundRemaining-dt);$('roundTime').textContent=Math.ceil(roundRemaining);$('roundTrack').style.transform='scaleX('+roundRemaining/(selectedMode==='precision'?60:45)+')';
   if(roundRemaining<=0)finishRound();
  }
- if(selectedMode==='rapid'&&roundActive&&$('intro').classList.contains('hidden')){rapidElapsed+=dt;if(rapidElapsed>2.25){rapidElapsed=0;targets.forEach((t,i)=>{const a=-1.08+i*.72+(Math.random()-.5)*.3,r=17+Math.random()*12;t.position.set(Math.sin(a)*r,2+Math.random()*2.1,-Math.cos(a)*r);fitTargetStand(t);t.rotation.y=Math.atan2(camera.position.x-t.position.x,camera.position.z-t.position.z);});}}
+ if(selectedMode==='rapid'&&roundActive&&$('intro').classList.contains('hidden')){rapidElapsed+=dt;if(rapidElapsed>2.25){rapidElapsed=0;targets.forEach((t,i)=>{const a=-Math.PI+(i/targets.length)*Math.PI*2+(Math.random()-.5)*.28,r=14+Math.random()*12;t.position.set(Math.sin(a)*r,2+Math.random()*2.1,-Math.cos(a)*r);fitTargetStand(t);t.rotation.y=Math.atan2(camera.position.x-t.position.x,camera.position.z-t.position.z);});}}
  for(let i=targetPulses.length-1;i>=0;i--){const t=targetPulses[i];t.userData.pulse=Math.max(0,t.userData.pulse-dt);const p=1+t.userData.pulse*1.5;t.scale.setScalar(t.userData.baseScale*p);if(t.userData.pulse<=0)targetPulses.splice(i,1);}
  
  weapon.position.y=-.40+Math.sin(clock.elapsedTime*1.7)*.008;if(recoil>0){recoil=Math.max(0,recoil-dt*1.35);weapon.position.z=-.82+recoil*.95;weapon.rotation.x=-recoil*.62}else{weapon.position.z=THREE.MathUtils.lerp(weapon.position.z,-.82,dt*8);weapon.rotation.x=THREE.MathUtils.lerp(weapon.rotation.x,0,dt*8)}
