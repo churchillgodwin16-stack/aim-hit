@@ -202,9 +202,9 @@ document.querySelectorAll('.weapon-art').forEach((node)=>{const key=node.parentE
  $('previewBadge')?.remove();
 }
 document.querySelectorAll('[data-weapon]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-weapon]').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectWeapon(b.dataset.weapon)}));
-updatePreview();
 // Aim state, score, and hit feedback.
 let yaw=0,pitch=0,dragging=false,lastX=0,lastY=0,score=0,shots=0,hits=0,selectedDistance=10,zoomed=false,recoil=0,toastTimer=0,shotAudio=null,masterGain=null,shotNoise=null,weaponKick=0,selectedEnvironment="indoor",selectedMode="practice",rapidElapsed=0,reticleVisible=true,roundRemaining=45,roundActive=false,hitStreak=0,targetPulses=[],soundLevel=.75,aimSensitivity=.0042;
+updatePreview();
 function playShot(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!shotAudio)shotAudio=new AC();if(shotAudio.state==='suspended')shotAudio.resume();const t=shotAudio.currentTime;
  // Temporary per-class audio signatures. Replace with licensed recorded effects in the audio-asset pass.
  const profile={pistol:[105,.19,.55,850],double:[72,.32,.82,1150],rifle:[92,.13,.48,1250],sniper:[58,.34,.95,720],quiet:[145,.09,.2,520]}[selectedWeapon];
