@@ -52,7 +52,8 @@
 .preview-badge{position:absolute;z-index:3;right:12px;top:10px;border:1px solid #d5f7ff55;background:#071723a8;border-radius:20px;padding:5px 8px;font-size:8px;letter-spacing:.12em}
 .choices .choice{min-height:58px;cursor:pointer}.choice.active{box-shadow:inset 0 0 0 1px #5de1f2,0 0 18px #5de1f21a}
 @media(max-width:520px){.overlay{padding:8px 10px calc(12px + env(safe-area-inset-bottom))}.dialog{padding:16px;border-radius:20px}.dialog h1{font-size:29px}.preview-stage{height:130px}.choices{gap:7px;margin:12px 0}.choice{padding:11px 9px}.choice b{font-size:11px}.choice small{font-size:9px}.start{padding:15px;margin-bottom:2px}}
-\n.overlay{background:linear-gradient(180deg,#06111ad9,#06111a9c);backdrop-filter:blur(10px);z-index:5}
+
+.overlay{background:linear-gradient(180deg,#06111ad9,#06111a9c);backdrop-filter:blur(10px);z-index:5}
 .eyebrow{font-size:10px;letter-spacing:.24em;color:var(--cyan);font-weight:800}.dialog h1{font-size:34px;line-height:1;margin:12px 0 10px;letter-spacing:-.04em}.dialog p{color:#a9c2cc;font-size:13px;line-height:1.6}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px 0}
 .choice{padding:14px 12px;text-align:left;border-radius:14px;background:#ffffff08;border:1px solid #9bd5e526;color:#eafaff}.choice.active{border-color:#5de1f2;background:#5de1f214}.choice b{display:block;font-size:12px}.choice small{display:block;margin-top:4px;color:#9db8c2;font-size:10px}
 .start{width:100%;border:0;border-radius:14px;padding:16px;background:linear-gradient(100deg,#67e3ef,#a1f0e1);color:#06202a;font-weight:1000;letter-spacing:.15em}
@@ -198,7 +199,8 @@ function updatePreview(){
  $('previewCaption').textContent=environmentNames[selectedEnvironment]+' · '+previewNames[selectedWeapon];
  $('previewBadge')?.remove();
 }
-document.querySelectorAll('[data-weapon]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-weapon]').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectWeapon(b.dataset.weapon)}));\nupdatePreview();
+document.querySelectorAll('[data-weapon]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-weapon]').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectWeapon(b.dataset.weapon)}));
+updatePreview();
 // Aim state, score, and hit feedback.
 let yaw=0,pitch=0,dragging=false,lastX=0,lastY=0,score=0,shots=0,hits=0,selectedDistance=10,zoomed=false,recoil=0,toastTimer=0,shotAudio=null,masterGain=null,shotNoise=null,weaponKick=0,selectedEnvironment="indoor",selectedMode="practice",rapidElapsed=0,reticleVisible=true,roundRemaining=45,roundActive=false,hitStreak=0,targetPulses=[],soundLevel=.75,aimSensitivity=.0042;
 function playShot(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!shotAudio)shotAudio=new AC();if(shotAudio.state==='suspended')shotAudio.resume();const t=shotAudio.currentTime;
@@ -253,7 +255,8 @@ function selectEnvironment(kind){
  const p=palettes[kind];scene.background=new THREE.Color(p[0]);scene.fog=new THREE.Fog(p[1],p[2],p[3]);
  $('modeLabel').textContent=({indoor:'INDOOR RANGE',field:'OPEN FIELD',mountain:'MOUNTAIN RANGE',estate:'ESTATE GARDEN'}[kind])+' · '+selectedDistance+' M';
 }
-document.querySelectorAll('[data-env]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-env]').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectEnvironment(b.dataset.env)}));\ndocument.querySelectorAll('[data-weapon]').forEach(b=>b.addEventListener('click',updatePreview));
+document.querySelectorAll('[data-env]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-env]').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectEnvironment(b.dataset.env)}));
+document.querySelectorAll('[data-weapon]').forEach(b=>b.addEventListener('click',updatePreview));
 document.querySelectorAll('[data-env]').forEach(b=>b.addEventListener('click',updatePreview));
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectedMode=b.dataset.mode;}));
 function finishRound(){
