@@ -1,7 +1,7 @@
 name: Deploy AIM & HIT to GitHub Pages
 on:
   push:
-    branches: ["prototype/first-3d-range", "main"]
+    branches: ["prototype/first-3d-range", "feature/hunting-expedition", "main"]
   workflow_dispatch:
 permissions:
   contents: read
