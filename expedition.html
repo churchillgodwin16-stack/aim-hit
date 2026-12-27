@@ -57,9 +57,9 @@ const animalURLs={deer:'https://cdn.3dassets.dev/assets/30203/v1/model.glb',boar
 const animalTemplates={};Object.entries(animalURLs).forEach(([kind,url])=>loader.load(url,gltf=>{animalTemplates[kind]=gltf;markAssetReady()},undefined,e=>{console.warn('Wildlife model unavailable',kind,e);markAssetReady()}));
 const animalScales={deer:.78,boar:1.05,wolf:1.12,tiger:.62,bear:.82},animalSounds={
  deer:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Red_Deer_(Cervus_elaphus)_(W1CDR0001424_BD3).ogg',
- boar:'https://raw.githubusercontent.com/vdovinds/animal-sounds-for-kids/main/audio/pig-animal.wav',
- wolf:'https://raw.githubusercontent.com/vdovinds/animal-sounds-for-kids/main/audio/wolf-animal.wav',
- bear:'https://raw.githubusercontent.com/vdovinds/animal-sounds-for-kids/main/audio/bear-animal.wav',
+ boar:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Boar.Grwls(1).ogg',
+ wolf:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Wolf_howls.ogg',
+ bear:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Bear_growl.ogg',
  tiger:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Tiger_Mad.ogg'
 };
 const callAudio={};Object.entries(animalSounds).forEach(([k,url])=>{const a=new Audio(url);a.preload='none';a.volume=.48;callAudio[k]=a});
