@@ -59,6 +59,55 @@
 .start{width:100%;border:0;border-radius:14px;padding:16px;background:linear-gradient(100deg,#67e3ef,#a1f0e1);color:#06202a;font-weight:1000;letter-spacing:.15em}
 .hidden{display:none!important}
 @media(max-width:520px){.stats{gap:5px}.stat{min-width:57px;padding:7px 8px}.stat strong{font-size:17px}.mode{top:76px}.hint{max-width:130px;font-size:9px}.control{padding:10px 11px}.fire{width:72px;height:72px}.bottom{left:10px;right:10px}.brand{font-size:10px}}
+
+/* Full-width one-item-at-a-time selection showroom */
+.overlay{padding:8px 8px calc(14px + env(safe-area-inset-bottom))}
+.dialog{width:100%;max-width:none;padding:clamp(13px,2.5vw,24px);border-radius:22px}
+.preview-stage{height:clamp(245px,42vw,360px);width:100%;margin:12px 0 18px;border-radius:20px;background:#0a1a22;touch-action:pan-y;cursor:grab}
+.preview-stage:active{cursor:grabbing}
+.preview-scene{background-size:cover!important;background-position:center!important}
+.preview-scene.indoor{background-image:linear-gradient(90deg,#08141c66,#08141c22),url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=85')}
+.preview-scene.field{background-image:linear-gradient(90deg,#07151c55,#07151c22),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85')}
+.preview-scene.mountain{background-image:linear-gradient(90deg,#07151c55,#07151c22),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85')}
+.preview-scene.estate{background-image:linear-gradient(90deg,#07151c55,#07151c22),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85')}
+.preview-gun{left:0;right:0;top:0;bottom:0;width:100%;height:100%;filter:drop-shadow(0 18px 15px #000b)}
+.preview-gun canvas{width:100%;height:100%;display:block}
+.showcase-info{position:absolute;z-index:4;left:17px;top:16px;max-width:54%;padding:10px 13px;border:1px solid #d7f5ff35;border-radius:13px;background:#06121ac9;backdrop-filter:blur(9px);box-shadow:0 8px 20px #0005}
+.showcase-info strong{display:block;font-size:clamp(13px,2.1vw,19px);letter-spacing:.1em;color:#f0fbff}
+.showcase-info span{display:block;margin-top:4px;font-size:10px;line-height:1.35;color:#c0d4dc}
+.preview-caption{left:17px;bottom:14px;font-size:9px}
+.preview-badge{right:14px;top:auto;bottom:12px;font-size:8px}
+.section-label{margin:17px 0 8px;font-size:10px}
+.selection-panel{gap:7px;margin:7px 0 14px}
+.selection-track{gap:0;padding:0;scroll-snap-type:x mandatory;scroll-padding:0;touch-action:pan-x}
+.visual-choice{flex:0 0 100%!important;width:100%;min-width:100%;min-height:158px;padding:20px 22px;border-radius:17px;scroll-snap-align:start;scroll-snap-stop:always;justify-content:flex-end}
+.rail-arrow{flex:0 0 38px;width:38px;height:48px;font-size:28px;border-radius:13px;cursor:pointer}
+.card-art{inset:0;opacity:.62}
+.card-art i{font-size:clamp(62px,12vw,108px)}
+.distance-card b,.environment-card b{font-size:clamp(17px,3vw,23px);letter-spacing:.08em}
+.distance-card small,.environment-card small{font-size:11px;max-width:80%}
+.distance-card em,.environment-card em{font-size:9px}
+.weapon-card{min-height:120px;justify-content:center;padding-left:24px}
+.weapon-card .weapon-art{display:none}
+.weapon-card b{font-size:clamp(19px,3.4vw,27px);letter-spacing:.09em}
+.weapon-card small{font-size:12px;min-height:unset}
+.weapon-card em{font-size:9px}
+.distance-card{background:linear-gradient(110deg,#102b3a,#172f39 50%,#0c1d2a)}
+.d10 .card-art{background:linear-gradient(100deg,#8baeb7,#526e68 55%,#172c32)}
+.d20 .card-art{background:linear-gradient(100deg,#92a9a4,#647b67 55%,#1d3835)}
+.d50 .card-art{background:linear-gradient(100deg,#7399ac,#526d68 55%,#203942)}
+.d100 .card-art{background:linear-gradient(100deg,#658aa4,#526c7b 55%,#182f43)}
+.d200 .card-art{background:linear-gradient(100deg,#55788f,#425b6b 55%,#172c3c)}
+.d500 .card-art{background:linear-gradient(100deg,#395d78,#354b5b 55%,#122638)}
+.d1000 .card-art{background:linear-gradient(100deg,#243d5b,#2b3f55 55%,#101d30)}
+.environment-card{min-height:172px}
+.environment-art{inset:0!important;background-size:cover!important;background-position:center!important}
+.env-indoor .environment-art{background-image:linear-gradient(90deg,#06131c77,#06131c22),url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=80')}
+.env-field .environment-art{background-image:linear-gradient(90deg,#06131c66,#06131c22),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80')}
+.env-mountain .environment-art{background-image:linear-gradient(90deg,#06131c66,#06131c22),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80')}
+.env-estate .environment-art{background-image:linear-gradient(90deg,#06131c66,#06131c22),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80')}
+.choices.compact#modeChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:520px){.overlay{padding:6px 6px calc(12px + env(safe-area-inset-bottom))}.dialog{padding:13px;border-radius:18px}.preview-stage{height:255px}.showcase-info{left:10px;top:10px;max-width:65%;padding:8px 10px}.preview-caption{left:11px;bottom:11px}.preview-badge{right:9px;bottom:9px}.visual-choice{min-height:150px;padding:17px}.environment-card{min-height:160px}.rail-arrow{flex-basis:34px;width:34px;height:44px}.choices.compact#modeChoices{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -78,7 +127,7 @@
  <div class="preview-stage" id="previewStage">
   <div class="preview-scene indoor" id="previewScene"><div class="preview-horizon"></div><div class="preview-trees"></div><div class="preview-house"></div><div class="preview-target"></div></div>
   <div class="preview-gun" id="previewGun"><canvas id="weaponPreviewCanvas" aria-label="Live 3D weapon model"></canvas></div>
-  <div class="preview-caption" id="previewCaption">INDOOR RANGE · SPORT PISTOL</div><div class="preview-badge">3D RANGE PREVIEW</div>
+  <div class="showcase-info" id="weaponShowcaseInfo"><strong>SPORT PISTOL</strong><span>Precision sidearm · full 3D showroom view</span></div><div class="preview-caption" id="previewCaption">INDOOR RANGE · SPORT PISTOL</div><div class="preview-badge">LIVE 3D SHOWROOM · DRAG TO ROTATE</div>
  </div>
  <h1>Own the<br>perfect shot.</h1>
  <p>A fully 3D precision range. Look around, settle your sights and place each shot. Score is calculated from the exact point of impact — the closer to the centre, the higher the reward.</p>
@@ -199,7 +248,7 @@ function updatePreview(){
  quiet:'<path d="M12 42 L210 42 L235 34 L280 34 L280 47 L355 47 L355 61 L280 61 L250 72 L100 72 L90 105 L54 105 L66 72 L12 72Z" fill="#29363d" stroke="#9fb3ba" stroke-width="4"/><path d="M280 42 L355 42 L355 66 L280 66Z" fill="#121c22" stroke="#7c8c94" stroke-width="3"/><path d="M112 72 L162 72 L175 114 L127 114Z" fill="#151f25"/>'
  };
  renderWeaponPreview();
-
+ const descriptions={pistol:'A compact sporting sidearm · detailed slide, grip and sights.',double:'A classic twin-barrel sporting shotgun · twin tubes and full-length stock.',rifle:'A full-length sporting rifle · detailed receiver, stock and barrel.',sniper:'A precision long-range rifle · extended barrel and optic profile.',quiet:'A low-noise sporting rifle profile · extended suppressor-style front end.'};$('weaponShowcaseInfo').innerHTML='<strong>'+previewNames[selectedWeapon]+'</strong><span>'+descriptions[selectedWeapon]+'</span>';
  $('previewCaption').textContent=environmentNames[selectedEnvironment]+' · '+previewNames[selectedWeapon];
  $('previewBadge')?.remove();
 }
@@ -218,7 +267,7 @@ function updateView(){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.r
 function toast(points,label){$('toastScore').textContent=points>0?'+'+points:'MISS';$('toastText').textContent=label;$('toast').classList.add('show');toastTimer=1.1}
 function updateStats(){$('score').textContent=String(score).padStart(4,'0');$('shots').textContent=shots;$('accuracy').textContent=shots?Math.round(hits/shots*100)+'%':'—'}
 function setDistance(d){selectedDistance=d;const scale=10/d;targets.forEach((t,i)=>{const z=[-19,-22,-20,-34][i]*(d/10)**.42;t.position.z=z;t.scale.setScalar([.95,.88,.95,.68][i]*Math.max(.48,Math.min(1,scale**.23)));t.position.x=[-3.4,0,3.4,0][i]*(d/10)**.18;t.position.y=[2.5,2.35,2.65,3.15][i];t.userData.baseScale=t.scale.x;fitTargetStand(t)});$('modeLabel').textContent=({indoor:'INDOOR RANGE',field:'OPEN FIELD',mountain:'MOUNTAIN RANGE',estate:'ESTATE GARDEN'}[selectedEnvironment])+' · '+d+' M';}
-document.querySelectorAll('[data-scroll]').forEach(button=>button.addEventListener('click',()=>{const track=$(button.dataset.scroll);const dir=button.dataset.direction==='right'?1:-1;track?.scrollBy({left:dir*Math.max(170,track.clientWidth*.72),behavior:'smooth'})}));
+document.querySelectorAll('[data-scroll]').forEach(button=>button.addEventListener('click',()=>{const track=$(button.dataset.scroll);const dir=button.dataset.direction==='right'?1:-1;track?.scrollBy({left:dir*track.clientWidth,behavior:'smooth'})}));
 document.querySelectorAll('[data-distance]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-distance]').forEach(x=>x.classList.remove('active'));b.classList.add('active');setDistance(Number(b.dataset.distance))}));
 function shoot(){if($('intro').classList.contains('hidden')===false||!roundActive)return;shots++;playShot();flash.visible=true;muzzleFlashCore.visible=true;flashLight.intensity=selectedWeapon==='quiet'?2.5:7;setTimeout(()=>{flash.visible=false;muzzleFlashCore.visible=false;flashLight.intensity=0},selectedWeapon==='quiet'?55:115);recoil=({pistol:.34,double:.5,rifle:.28,sniper:.62,quiet:.18}[selectedWeapon]);weaponKick=recoil;
  raycaster.setFromCamera(new THREE.Vector2(0,0),camera);const hitsList=raycaster.intersectObjects(targets,true);let hit=null;
@@ -290,12 +339,22 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  
  weapon.position.y=-.40+Math.sin(clock.elapsedTime*1.7)*.008;if(recoil>0){recoil=Math.max(0,recoil-dt*1.35);weapon.position.z=-.82+recoil*.95;weapon.rotation.x=-recoil*.62}else{weapon.position.z=THREE.MathUtils.lerp(weapon.position.z,-.82,dt*8);weapon.rotation.x=THREE.MathUtils.lerp(weapon.rotation.x,0,dt*8)}
  if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('toast').classList.remove('show','round-end')}
- renderer.render(scene,camera);if(previewRenderer&&$('intro')&&!$('intro').classList.contains('hidden'))previewRenderer.render(previewScene,previewCamera)}
+ if(previewObject&&$('intro')&&!$('intro').classList.contains('hidden'))previewObject.rotation.y+=dt*.24;renderer.render(scene,camera);if(previewRenderer&&$('intro')&&!$('intro').classList.contains('hidden'))previewRenderer.render(previewScene,previewCamera)}
 setDistance(10);selectWeapon('pistol');selectEnvironment('indoor');updateStats();initWeaponAssets();animate();
 
 document.querySelector('#expeditionEntry')?.addEventListener('click',()=>{window.location.href='expedition.html'});
-function initWeaponAssets(){const canvas=$('weaponPreviewCanvas');if(canvas){previewRenderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:'low-power'});previewRenderer.setPixelRatio(Math.min(devicePixelRatio,1.1));previewRenderer.setSize(320,110,false);previewRenderer.outputColorSpace=THREE.SRGBColorSpace;previewRenderer.toneMapping=THREE.ACESFilmicToneMapping;previewRenderer.toneMappingExposure=1.25;previewScene=new THREE.Scene();previewRenderer.setClearColor(0x000000,0);previewCamera=new THREE.PerspectiveCamera(38,320/110,.01,20);previewCamera.position.set(1.35,.45,1.4);previewCamera.lookAt(0,0,0);previewScene.add(new THREE.HemisphereLight(0xe6f6ff,0x28333a,2.2));const key=new THREE.DirectionalLight(0xffe2b5,3);key.position.set(2,4,3);previewScene.add(key);const rim=new THREE.DirectionalLight(0x62cde6,2);rim.position.set(-3,1,-2);previewScene.add(rim);}const loader=new GLTFLoader();const assets={pistol:'https://cdn.3dassets.dev/assets/33291/v1/model.glb',double:'https://cdn.3dassets.dev/assets/27548/v1/model.glb',rifle:'https://cdn.3dassets.dev/assets/27550/v1/model.glb',sniper:'https://cdn.3dassets.dev/assets/33335/v1/model.glb',quiet:'https://cdn.3dassets.dev/assets/19437/v1/model.glb'};const lengths={pistol:.58,double:1.02,rifle:.94,sniper:1.12,quiet:.94};Object.entries(assets).forEach(([kind,url])=>loader.load(url,gltf=>{const model=gltf.scene;model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.metalness=Math.max(o.material.metalness||0,.28);o.material.roughness=Math.min(o.material.roughness??.8,.72)}}});const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),scale=(lengths[kind]||.9)/Math.max(size.z,.01),group=new THREE.Group();model.scale.setScalar(scale);model.rotation.y=Math.PI;model.position.set(-center.x*scale,-center.y*scale,-center.z*scale);group.add(model);assetGroups[kind]=group;weapon.add(group);assetReady[kind]=true;if(kind==='pistol')pistolParts.forEach(o=>o.visible=false);selectWeapon(selectedWeapon);captureWeaponThumbnails();renderWeaponPreview();},undefined,err=>console.warn('Weapon model unavailable:',kind,err)))}
+
+let showroomDrag=false,showroomLastX=0,showroomLastY=0;
+const showroom=$('previewStage');showroom.addEventListener('pointerdown',e=>{if(!previewObject)return;showroomDrag=true;showroomLastX=e.clientX;showroomLastY=e.clientY;showroom.setPointerCapture(e.pointerId)});
+showroom.addEventListener('pointermove',e=>{if(!showroomDrag||!previewObject)return;const dx=e.clientX-showroomLastX,dy=e.clientY-showroomLastY;showroomLastX=e.clientX;showroomLastY=e.clientY;previewObject.rotation.y+=dx*.012;previewObject.rotation.x=THREE.MathUtils.clamp(previewObject.rotation.x+dy*.008,-.65,.65)});
+showroom.addEventListener('pointerup',()=>showroomDrag=false);showroom.addEventListener('pointercancel',()=>showroomDrag=false);
+function bindOneCardCarousel(trackId,selector,apply){const track=$(trackId);if(!track)return;let settle;track.addEventListener('scroll',()=>{clearTimeout(settle);settle=setTimeout(()=>{const cards=[...track.querySelectorAll(selector)];if(!cards.length)return;const index=Math.max(0,Math.min(cards.length-1,Math.round(track.scrollLeft/Math.max(track.clientWidth,1))));const card=cards[index];cards.forEach(x=>x.classList.toggle('active',x===card));apply(card)},100)});}
+bindOneCardCarousel('distanceTrack','[data-distance]',card=>setDistance(Number(card.dataset.distance)));
+bindOneCardCarousel('weaponTrack','[data-weapon]',card=>{selectWeapon(card.dataset.weapon);updatePreview()});
+bindOneCardCarousel('environmentTrack','[data-env]',card=>{selectEnvironment(card.dataset.env);updatePreview()});
+
+function initWeaponAssets(){const canvas=$('weaponPreviewCanvas');if(canvas){previewRenderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:'low-power'});previewRenderer.setPixelRatio(Math.min(devicePixelRatio,1.35));const pw=Math.max(320,canvas.clientWidth||320),ph=Math.max(220,canvas.clientHeight||255);previewRenderer.setSize(pw,ph,false);previewRenderer.outputColorSpace=THREE.SRGBColorSpace;previewRenderer.toneMapping=THREE.ACESFilmicToneMapping;previewRenderer.toneMappingExposure=1.25;previewScene=new THREE.Scene();previewRenderer.setClearColor(0x000000,0);previewCamera=new THREE.PerspectiveCamera(34,pw/ph,.01,30);previewCamera.position.set(0,.58,3.35);previewCamera.lookAt(0,0,0);previewScene.add(new THREE.HemisphereLight(0xe6f6ff,0x28333a,2.2));const key=new THREE.DirectionalLight(0xffe2b5,3);key.position.set(2,4,3);previewScene.add(key);const rim=new THREE.DirectionalLight(0x62cde6,2);rim.position.set(-3,1,-2);previewScene.add(rim);}const loader=new GLTFLoader();const assets={pistol:'https://cdn.3dassets.dev/assets/33291/v1/model.glb',double:'https://cdn.3dassets.dev/assets/27548/v1/model.glb',rifle:'https://cdn.3dassets.dev/assets/27550/v1/model.glb',sniper:'https://cdn.3dassets.dev/assets/33335/v1/model.glb',quiet:'https://cdn.3dassets.dev/assets/19437/v1/model.glb'};const lengths={pistol:1.05,double:1.55,rifle:1.5,sniper:1.72,quiet:1.5};Object.entries(assets).forEach(([kind,url])=>loader.load(url,gltf=>{const model=gltf.scene;model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.metalness=Math.max(o.material.metalness||0,.28);o.material.roughness=Math.min(o.material.roughness??.8,.72)}}});const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),scale=(lengths[kind]||.9)/Math.max(size.z,.01),group=new THREE.Group();model.scale.setScalar(scale);model.rotation.y=Math.PI;model.position.set(-center.x*scale,-center.y*scale,-center.z*scale);group.add(model);assetGroups[kind]=group;weapon.add(group);assetReady[kind]=true;if(kind==='pistol')pistolParts.forEach(o=>o.visible=false);selectWeapon(selectedWeapon);captureWeaponThumbnails();renderWeaponPreview();},undefined,err=>console.warn('Weapon model unavailable:',kind,err)))}
 function captureWeaponThumbnails(){if(!previewRenderer||!previewScene||!previewCamera)return;document.querySelectorAll('.weapon-art').forEach(node=>{const key=node.parentElement.dataset.weapon,model=assetGroups[key];if(!model)return;if(previewObject)previewScene.remove(previewObject);previewObject=model.clone(true);previewObject.position.set(0,0,0);previewScene.add(previewObject);previewRenderer.render(previewScene,previewCamera);node.style.backgroundImage='url('+previewRenderer.domElement.toDataURL('image/png')+')';node.style.backgroundSize='contain';node.style.backgroundPosition='center';node.style.backgroundRepeat='no-repeat';});renderWeaponPreview();}
-function renderWeaponPreview(){if(!previewRenderer||!previewScene||!previewCamera)return;const next=assetGroups[selectedWeapon];if(previewObject)previewScene.remove(previewObject);previewObject=next?next.clone(true):null;if(previewObject){previewObject.position.set(0,0,0);previewScene.add(previewObject)}previewRenderer.render(previewScene,previewCamera)}
+function renderWeaponPreview(){if(!previewRenderer||!previewScene||!previewCamera)return;const canvas=$('weaponPreviewCanvas'),w=Math.max(320,canvas.clientWidth||320),h=Math.max(220,canvas.clientHeight||255);if(canvas.width!==Math.round(w*Math.min(devicePixelRatio,1.35))||canvas.height!==Math.round(h*Math.min(devicePixelRatio,1.35))){previewRenderer.setSize(w,h,false);previewCamera.aspect=w/h;previewCamera.updateProjectionMatrix()}const next=assetGroups[selectedWeapon];if(previewObject)previewScene.remove(previewObject);previewObject=next?next.clone(true):null;if(previewObject){previewObject.position.set(0,0,0);previewScene.add(previewObject)}previewRenderer.render(previewScene,previewCamera)}
 </script>
 </body></html>
