@@ -43,7 +43,7 @@ const forestSceneLoader=new GLTFLoader();forestSceneLoader.load('https://cdn.3da
 for(let i=0;i<70;i++){const bush=new THREE.Mesh(new THREE.IcosahedronGeometry(.5+rnd()*.8,1),mat(biome==='snow'?0x607a79:biome==='savannah'?0x777846:0x304b32));bush.position.set((rnd()-.5)*95,.3,-rnd()*125);bush.scale.y=.55;scene.add(bush)}
 // Handmade detailed animal rigs; always available, even when offline.
 const animalList=[],animalTemplates={};const wildlifeLoader=new GLTFLoader();
-const animalAssetURLs={wolf:'https://cdn.3dassets.dev/assets/32709/v1/model.glb',boar:'https://cdn.3dassets.dev/assets/32710/v1/model.glb',bear:'https://cdn.3dassets.dev/assets/30206/v1/model.glb',tiger:'https://cdn.3dassets.dev/assets/30200/v1/model.glb'};for(const [kind,url] of Object.entries(animalAssetURLs))wildlifeLoader.load(url,g=>{animalTemplates[kind]=g;},undefined,()=>{});
+const animalAssetURLs={wolf:'https://cdn.3dassets.dev/assets/32709/v1/model.glb',boar:'https://cdn.3dassets.dev/assets/32710/v1/model.glb',bear:'https://cdn.3dassets.dev/assets/30206/v1/model.glb',tiger:'https://cdn.3dassets.dev/assets/30200/v1/model.glb'};const animalLoads=[];for(const [kind,url] of Object.entries(animalAssetURLs))animalLoads.push(new Promise(resolve=>wildlifeLoader.load(url,g=>{animalTemplates[kind]=g;resolve(true)},undefined,()=>resolve(false))));
 const fur=mat(0x876444),darkFur=mat(0x4a392c),cream=mat(0xcab28d),black=mat(0x171714),eyeMat=new THREE.MeshStandardMaterial({color:0xffd7a0,emissive:0x442200});
 function mesh(parent,geo,material,pos,scale,rot){const m=new THREE.Mesh(geo,material);m.position.set(...pos);if(scale)m.scale.set(...scale);if(rot)m.rotation.set(...rot);m.castShadow=true;parent.add(m);return m}
 function makeBeast(kind){
@@ -72,7 +72,7 @@ function makeBeast(kind){
  if(kind==='tiger'){for(let i=0;i<7;i++){const stripe=mesh(g,new THREE.BoxGeometry(.045,.8,.14),black,[(i-3)*.13,1.08,.45-Math.abs(i-3)*.05]);stripe.rotation.z=(i%2?-.25:.25)}}
  g.userData.legs=legs;g.userData.kind=kind;g.userData.body=body;g.userData.head=g.children[1];return g}
 const species=['wolf','boar','bear','tiger'];function spawnAnimal(){const kind=species[Math.floor(rnd()*species.length)],model=makeBeast(kind);const side=(rnd()-.5)*18;model.position.set(camera.position.x+side,.0,camera.position.z-52-rnd()*28);model.lookAt(camera.position.x,model.position.y,camera.position.z);scene.add(model);animalList.push({model,kind,hp:kind==='bear'?190:kind==='tiger'?150:kind==='boar'?105:90,alive:true,age:0,attack:0,flinch:0,phase:rnd()*6,baseY:0});}
-spawnAnimal();setTimeout(()=>{if(active)spawnAnimal()},9500);
+Promise.all(animalLoads).then(()=>{const available=species.filter(k=>animalTemplates[k]);if(available.length){spawnAnimal();setTimeout(()=>{if(active)spawnAnimal()},9500)}else toast('WILDLIFE FAILED TO LOAD')});
 const weaponGroup=new THREE.Group();camera.add(weaponGroup);const metal=mat(gun==='pistol'?0x41494a:0x343a38,.28),wood=mat(0x694b31),rubber=mat(0x252a29);
 mesh(weaponGroup,new THREE.BoxGeometry(.19,.2,.62),metal,[.34,-.34,-.82]);
 mesh(weaponGroup,new THREE.CylinderGeometry(gun==='shotgun'?.055:.035,gun==='shotgun'?.06:.04,gun==='sniper'?.95:.72,12),metal,[.34,-.27,-1.32],[1,1,1],[Math.PI/2,0,0]);
