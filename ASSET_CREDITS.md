@@ -34,13 +34,15 @@ The scene is streamed as nearby tiles around the player so the reserve continues
 
 ### Wildlife models
 
-All listed models are CC0 1.0:
+The previous static wildlife models have been replaced with rigged, animated GLB models. These assets include real animation clips for idle, walking, running and species-specific actions. All five models are released by vinish.dev under Creative Commons Attribution 4.0 (CC BY 4.0), which permits commercial use with attribution:
 
-- Red deer stag: https://cdn.3dassets.dev/assets/30203/v1/model.glb — https://3dassets.dev/assets/exotic-wildlife-hd-red-deer-stag-82f8d92a
-- Forest boar, jointed with idle/head-turn animation: https://cdn.3dassets.dev/assets/32710/v1/model.glb — https://3dassets.dev/assets/fps-survival-forest-outpost-creature-boar-2eae041a
-- Timber wolf, jointed with idle/head-turn animation: https://cdn.3dassets.dev/assets/32709/v1/model.glb — https://3dassets.dev/assets/fps-survival-forest-outpost-creature-wolf-4be4d311
-- Bengal tiger standing and prowling poses: https://cdn.3dassets.dev/assets/30200/v1/model.glb and https://cdn.3dassets.dev/assets/30235/v1/model.glb — https://3dassets.dev/packs/exotic-wildlife-hd
-- Grizzly bear: https://cdn.3dassets.dev/assets/30206/v1/model.glb — https://3dassets.dev/assets/exotic-wildlife-hd-grizzly-bear-0638d906
+- Red deer stag — https://vinish-models.pages.dev/deer-elk-and-moose/red-deer-stag.glb — Idle, Walk and Run.
+- Wild boar — https://vinish-characters.pages.dev/premium-wild-animals/wild-boar.glb — 14 moves including Walk, Run, Attack, Hit and Death.
+- Gray wolf — https://vinish-models.pages.dev/wolves-and-foxes/gray-wolf.glb — Idle, Walk, Trot, Run, Sit and Bark.
+- Tiger — https://vinish-models.pages.dev/big-cats/tiger.glb — Idle, Walk, Trot, Run, Sit and Roar.
+- Grizzly bear — https://vinish-models.pages.dev/bears/grizzly-bear.glb — Idle, Walk, Trot, Run, Sit and Roar.
+
+Required in-game attribution: "Wildlife models by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0." A visible credit is shown on the Wilderness Expedition intro screen.
 
 ### Wildlife audio
 
