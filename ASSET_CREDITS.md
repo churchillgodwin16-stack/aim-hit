@@ -20,7 +20,7 @@ The game uses recorded audio files from the public repository https://github.com
 - Sound library: https://opengameart.org/content/the-free-firearm-sound-library
 - License: CC0 1.0
 
-Runtime asset hosting means these models and sounds require an internet connection. A future packaging pass can bundle optimized copies locally to reduce external dependencies and improve load reliability.
+Wildlife models are bundled into the GitHub Pages build. The forest panorama, woodland environment and dressing props, and ambient/audio files are still loaded from their external source URLs and require an internet connection.
 
 
 ## Wilderness Expedition — wildlife and woodland assets
@@ -34,13 +34,20 @@ The scene is streamed as nearby tiles around the player so the reserve continues
 
 ### Wildlife models
 
-The previous static wildlife models have been replaced with rigged, animated GLB models. These assets include real animation clips for idle, walking, running and species-specific actions. All five models are released by vinish.dev under Creative Commons Attribution 4.0 (CC BY 4.0), which permits commercial use with attribution:
+The previous static wildlife models have been replaced with rigged, animated GLB models. The GitHub Pages build downloads these files and bundles them under `assets/wildlife/`, so gameplay loads them from the same origin as the game instead of depending on third-party cross-origin requests.
 
-- Red deer stag — https://vinish-models.pages.dev/deer-elk-and-moose/red-deer-stag.glb — Idle, Walk and Run.
-- Wild boar — https://vinish-characters.pages.dev/premium-wild-animals/wild-boar.glb — 14 moves including Walk, Run, Attack, Hit and Death.
-- Gray wolf — https://vinish-models.pages.dev/wolves-and-foxes/gray-wolf.glb — Idle, Walk, Trot, Run, Sit and Bark.
-- Tiger — https://vinish-models.pages.dev/big-cats/tiger.glb — Idle, Walk, Trot, Run, Sit and Roar.
-- Grizzly bear — https://vinish-models.pages.dev/bears/grizzly-bear.glb — Idle, Walk, Trot, Run, Sit and Roar.
+All five models are by vinish.dev and are released under Creative Commons Attribution 4.0 (CC BY 4.0), which permits commercial use with attribution:
+
+- `assets/wildlife/deer.glb` — Red deer stag, Idle, Walk and Run.
+  Source: https://vinish.dev/free-3d-models/deer-elk-and-moose
+- `assets/wildlife/boar.glb` — Wild boar, 14 moves including Walk, Run, Attack, Hit and Death.
+  Source: https://vinish.dev/free-3d-models/premium-wild-animals
+- `assets/wildlife/wolf.glb` — Gray wolf, Idle, Walk, Trot, Run, Sit and Bark.
+  Source: https://vinish.dev/free-3d-models/wolves-and-foxes
+- `assets/wildlife/tiger.glb` — Tiger, Idle, Walk, Trot, Run, Sit and Roar.
+  Source: https://vinish.dev/free-3d-models/big-cats
+- `assets/wildlife/bear.glb` — Grizzly bear, Idle, Walk, Trot, Run, Sit and Roar.
+  Source: https://vinish.dev/free-3d-models/bears
 
 Required in-game attribution: "Wildlife models by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0." A visible credit is shown on the Wilderness Expedition intro screen.
 
