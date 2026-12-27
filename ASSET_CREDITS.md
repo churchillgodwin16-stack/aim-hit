@@ -4,11 +4,11 @@
 
 The prototype loads these CC0 1.0 Universal GLB assets from 3DAssets.dev at runtime:
 
-- Target Pistol — https://3dassets.dev/assets/mega-weapon-pack-target-pistol-67cfb6b8
+- Service Pistol — https://3dassets.dev/assets/mega-weapon-pack-service-pistol-f84987cb
 - Side By Side Shotgun — https://3dassets.dev/assets/mega-weapon-pack-side-by-side-shotgun-ff9aedbf
 - Folding Stock Rifle (AK-style stamped receiver profile) — https://3dassets.dev/assets/mega-weapon-pack-folding-stock-rifle-0d758f97
 - Chassis Bolt Sniper — https://3dassets.dev/assets/mega-weapon-pack-bolt-sniper-chassis-fd49ba43
-- Integrally Suppressed Rifle — https://3dassets.dev/assets/mega-weapon-pack-suppressed-rifle-25822b95
+- Integrally Suppressed Rifle — https://3dassets.dev/assets/mega-weapon-pack-suppressed-rifle-a982b251
 
 Each source page identifies its model as CC0 1.0. The in-game models are resized and positioned for the first-person camera. They are generic game assets and are not claims about any specific manufacturer's real-world product.
 
