@@ -57,7 +57,7 @@ let envTimer=setInterval(()=>showEnvironment(envIndex+1),5200);
 document.getElementById('environment').addEventListener('touchstart',()=>clearInterval(envTimer),{passive:true});
 document.querySelectorAll('[data-gun]').forEach(b=>b.addEventListener('click',()=>{gun=b.dataset.gun;document.querySelectorAll('[data-gun]').forEach(x=>x.classList.toggle('selected',x===b))}));
 document.getElementById('enter').addEventListener('click',()=>location.href='./expedition.html?gun='+encodeURIComponent(gun)+'&scene='+encodeURIComponent(sceneChoice));
-const models={pistol:'https://cdn.3dassets.dev/assets/33296/v1/model.glb',shotgun:'https://cdn.3dassets.dev/assets/33315/v1/model.glb',rifle:'https://cdn.3dassets.dev/assets/33323/v1/model.glb',sniper:'https://cdn.3dassets.dev/assets/33335/v1/model.glb',smg:'https://cdn.3dassets.dev/assets/33326/v1/model.glb'};
+const models={pistol:'./assets/weapons/pistol.glb',shotgun:'./assets/weapons/shotgun.glb',rifle:'./assets/weapons/rifle.glb',sniper:'./assets/weapons/sniper.glb',smg:'./assets/weapons/smg.glb'};
 const loader=new GLTFLoader(),previews=[];
 function createPreview(kind){
  const host=document.getElementById('preview-'+kind),renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
@@ -70,7 +70,7 @@ function createPreview(kind){
   const model=g.scene;const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
   model.position.sub(center);const max=Math.max(size.x,size.y,size.z);model.scale.setScalar(1.28/Math.max(max,.001));model.rotation.y=size.z>size.x?Math.PI/2:0;
   model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.metalness=Math.max(o.material.metalness||0,.28);o.material.roughness=Math.min(o.material.roughness??.7,.62)}}});
-  model.rotation.y=0;scene.add(model);item.model=model;const loading=host.querySelector('.loading');if(loading)loading.remove();renderer.render(scene,camera);
+  scene.add(model);item.model=model;const loading=host.querySelector('.loading');if(loading)loading.remove();renderer.render(scene,camera);
  },undefined,()=>{const loading=host.querySelector('.loading');if(loading)loading.textContent='3D MODEL UNAVAILABLE';item.failed=true;});
 }
 for(const kind of Object.keys(models))createPreview(kind);
