@@ -60,7 +60,7 @@ const animalScales={deer:.78,boar:1.05,wolf:1.12,tiger:.62,bear:.82},animalSound
  boar:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Boar.Grwls(1).ogg',
  wolf:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Wolf_howls.ogg',
  bear:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Bear_growl.ogg',
- tiger:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Tiger_Mad.ogg'
+ tiger:'https://sfxmint.com/dl/short-tiger-roar-06.mp3'
 };
 const callAudio={};Object.entries(animalSounds).forEach(([k,url])=>{const a=new Audio(url);a.preload='none';a.volume=.48;callAudio[k]=a});
 const birds=new Audio('https://raw.githubusercontent.com/baziez/free-effects/main/WildCalls/BlackBirdsHelloHelloHowAreYou.mp3');birds.loop=true;birds.preload='none';birds.volume=.2;
