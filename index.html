@@ -111,8 +111,8 @@
 
 .weapon-picker{position:absolute;z-index:8;right:14px;bottom:calc(112px + env(safe-area-inset-bottom));width:min(210px,58vw);display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:9px;border:1px solid #83d9e65c;border-radius:15px;background:#071723ed;backdrop-filter:blur(14px);box-shadow:0 12px 30px #000a;pointer-events:auto}
 .weapon-picker button{min-height:38px;border:1px solid #9bd5e526;border-radius:9px;background:#ffffff0b;color:#eafaff;font-size:8px;font-weight:900;letter-spacing:.04em}
-.weapon-picker button.active{border-color:#5de1f2;background:#5de1f21a;color:#9cf4ff}
-.env-training .environment-art{background:linear-gradient(90deg,#0a1823dd,#0a182322),repeating-linear-gradient(90deg,#5d7079 0 4%,#182b37 4.5% 6%,#263c49 6.5% 17%),linear-gradient(180deg,#526d7a,#172733)}
+.weapon-picker button.active{border-color:#5de1f2;background:#5de1f21a;color:#9cf4ff}.weapon-picker.hidden{display:none!important}
+.env-training .environment-art{background:linear-gradient(90deg,#0a1823dd,#0a182322),repeating-linear-gradient(90deg,#5d7079 0 4%,#182b37 4.5% 6%,#263c49 6.5% 17%),linear-gradient(180deg,#526d7a,#172733)}.preview-scene.indoor{background-image:linear-gradient(180deg,#718994 0%,#334c57 52%,#182832 53%,#09151d 100%)}
 </style>
 </head>
 <body>
@@ -310,9 +310,10 @@ function makeEnvironment(kind){
  return g;
 }
 const outdoorEnvironments={field:makeEnvironment('field'),mountain:makeEnvironment('mountain'),estate:makeEnvironment('estate'),training:makeEnvironment('training')};
+const woodlandLoader=new GLTFLoader();woodlandLoader.load('https://cdn.3dassets.dev/assets/3884/v1/model.glb',gltf=>{const source=gltf.scene,bounds=new THREE.Box3().setFromObject(source),center=bounds.getCenter(new THREE.Vector3()),min=bounds.min;['field','mountain','estate'].forEach(kind=>{const model=source.clone(true),scale=1.35;model.scale.setScalar(scale);model.position.set(-center.x*scale,-min.y*scale,-48-center.z*scale);outdoorEnvironments[kind].add(model)})},undefined,e=>console.warn('Outdoor woodland model unavailable',e));
 Object.values(outdoorEnvironments).forEach(g=>g.visible=false);
 function selectEnvironment(kind){
- selectedEnvironment=kind;indoorEnvironmentObjects.forEach(o=>o.visible=kind==='indoor');
+ selectedEnvironment=kind;indoorEnvironmentObjects.forEach(o=>o.visible=kind==='indoor');targets.forEach((t,i)=>{const training=kind==='training';t.userData.post.visible=!training;t.userData.foot.visible=!training;if(training){t.position.set([-12,-6,6,12][i],2.12,-18.12);t.scale.setScalar(.72);t.userData.baseScale=.72;fitTargetStand(t)}else{setDistance(selectedDistance)}});
  Object.entries(outdoorEnvironments).forEach(([k,g])=>g.visible=k===kind);
  const palettes={indoor:[0x91a8b4,0x91a8b4,24,75],field:[0x9cc8df,0x9cc8df,70,180],mountain:[0x9aabb9,0x9aabb9,80,220],estate:[0xa8c9dc,0xa8c9dc,65,170],training:[0x344956,0x344956,18,90]};
  const p=palettes[kind];scene.background=new THREE.Color(p[0]);scene.fog=new THREE.Fog(p[1],p[2],p[3]);
