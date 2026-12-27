@@ -86,7 +86,7 @@ function makeBeast(kind){
 const species=['wolf','boar','deer','bear','tiger'];let availableSpecies=[];function spawnAnimal(){if(!availableSpecies.length)return;const kind=availableSpecies[Math.floor(rnd()*availableSpecies.length)],model=makeBeast(kind);if(!model)return;const side=(rnd()-.5)*18;model.position.set(camera.position.x+side,.0,camera.position.z-32-rnd()*10);model.lookAt(camera.position.x,model.position.y,camera.position.z);scene.add(model);animalList.push({model,kind,hp:kind==='bear'?190:kind==='tiger'?150:kind==='boar'?105:90,alive:true,age:0,attack:0,flinch:0,phase:rnd()*6,attackTimer:0,baseY:0});}
 Promise.all(animalLoads).then(()=>{availableSpecies=species.filter(k=>animalTemplates[k]);if(availableSpecies.length){spawnAnimal();setTimeout(()=>{if(active)spawnAnimal()},1600);setTimeout(()=>{if(active)spawnAnimal()},3800)}else{active=false;$('endText').textContent='The 3D wildlife models could not be loaded. No substitute animals will be shown.';$('end').style.display='grid';$('again').style.display='none'}});
 // Load the authored FPS arms and sample their rifle-hold animation pose.
-const handsGroup=new THREE.Group();camera.add(handsGroup);handsGroup.position.set(.08,-.35,-.97);handsGroup.visible=false;
+const handsGroup=new THREE.Group();camera.add(handsGroup);handsGroup.position.set(.08,-.35,-.72);handsGroup.visible=false;
 let armsMixer=null,armsPoseAction=null;
 wildlifeLoader.load('./assets/arms/fps_demo_arms.glb',g=>{
  const model=g.scene;
@@ -106,11 +106,10 @@ wildlifeLoader.load('./assets/arms/fps_demo_arms.glb',g=>{
   armsMixer.update(0);
   armsPoseAction.paused=true;
  }
+ model.scale.setScalar(.34);
+ model.position.set(0,0,0);
  model.updateMatrixWorld(true);
- model.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingBox()}});
- const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
- const fit=.82/Math.max(size.x,size.y,size.z,.001);
- model.scale.setScalar(fit);model.position.copy(center).multiplyScalar(-fit);
+ model.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update()});
  handsGroup.visible=true;
 },undefined,error=>{handsGroup.visible=false;console.error('Rigged first-person arms failed to load',error)});
 const weaponGroup=new THREE.Group();camera.add(weaponGroup);
