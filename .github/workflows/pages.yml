@@ -16,6 +16,48 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Bundle animated wildlife models
+        run: |
+          mkdir -p assets/wildlife
+          python - <<'PY'
+          from pathlib import Path
+          import json, subprocess
+          assets = {
+              "deer": "https://vinish-models.pages.dev/deer-elk-and-moose/red-deer-stag.glb",
+              "boar": "https://vinish-characters.pages.dev/premium-wild-animals/wild-boar.glb",
+              "wolf": "https://vinish-models.pages.dev/wolves-and-foxes/gray-wolf.glb",
+              "tiger": "https://vinish-models.pages.dev/big-cats/tiger.glb",
+              "bear": "https://vinish-models.pages.dev/bears/grizzly-bear.glb",
+          }
+          folder = Path("assets/wildlife")
+          report = {}
+          for kind, url in assets.items():
+              path = folder / f"{kind}.glb"
+              if path.exists() and path.read_bytes()[:4] == b"glTF":
+                  data = path.read_bytes()
+                  report[kind] = {"loaded": True, "bytes": len(data), "source": "build cache"}
+                  continue
+              temp = folder / f"{kind}.glb.part"
+              result = subprocess.run(
+                  ["curl", "-fL", "--retry", "3", "--retry-delay", "2",
+                   "--connect-timeout", "20", "--max-time", "120", "-o", str(temp), url],
+                  capture_output=True, text=True
+              )
+              data = temp.read_bytes() if temp.exists() else b""
+              ok = result.returncode == 0 and len(data) > 100000 and data[:4] == b"glTF"
+              if ok:
+                  temp.replace(path)
+              else:
+                  temp.unlink(missing_ok=True)
+                  path.unlink(missing_ok=True)
+              report[kind] = {
+                  "loaded": ok,
+                  "bytes": len(data),
+                  "error": "" if ok else result.stderr[-600:]
+              }
+          (folder / "asset-status.json").write_text(json.dumps(report, indent=2))
+          print(json.dumps(report, indent=2))
+          PY
       - name: Validate wilderness expedition JavaScript
         run: |
           python - <<'PY'
