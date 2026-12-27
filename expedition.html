@@ -85,32 +85,20 @@ function makeBeast(kind){
 }
 const species=['wolf','boar','deer','bear','tiger'];let availableSpecies=[];function spawnAnimal(){if(!availableSpecies.length)return;const kind=availableSpecies[Math.floor(rnd()*availableSpecies.length)],model=makeBeast(kind);if(!model)return;const side=(rnd()-.5)*18;model.position.set(camera.position.x+side,.0,camera.position.z-52-rnd()*28);model.lookAt(camera.position.x,model.position.y,camera.position.z);scene.add(model);animalList.push({model,kind,hp:kind==='bear'?190:kind==='tiger'?150:kind==='boar'?105:90,alive:true,age:0,attack:0,flinch:0,phase:rnd()*6,attackTimer:0,baseY:0});}
 Promise.all(animalLoads).then(()=>{availableSpecies=species.filter(k=>animalTemplates[k]);if(availableSpecies.length){spawnAnimal();setTimeout(()=>{if(active)spawnAnimal()},2600);setTimeout(()=>{if(active)spawnAnimal()},8200)}else{active=false;$('endText').textContent='The 3D wildlife models could not be loaded. No substitute animals will be shown.';$('end').style.display='grid';$('again').style.display='none'}});
-// First-person gloved arms are aligned to the firearm's local viewmodel space.
-const handsGroup=new THREE.Group();camera.add(handsGroup);handsGroup.position.set(.08,-.34,-1.02);
-const sleeveMat=new THREE.MeshStandardMaterial({color:0x59604a,roughness:.96});
-const gloveMat=new THREE.MeshStandardMaterial({color:0x4a493b,roughness:.88});
-const cuffMat=new THREE.MeshStandardMaterial({color:0x34392e,roughness:.92});
-function limbBetween(a,b,r,material){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A),mesh=new THREE.Mesh(new THREE.CylinderGeometry(r*.82,r,d.length(),14),material);mesh.position.copy(A).add(B).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());handsGroup.add(mesh);return mesh}
-function ellipsoid(x,y,z,sx,sy,sz,material){const m=new THREE.Mesh(new THREE.SphereGeometry(1,18,14),material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);handsGroup.add(m);return m}
-function addGlovedHand(x,y,z,side){
- ellipsoid(x,y,z,.135,.092,.085,gloveMat);
- // Four visible curled fingers wrap below the receiver/foregrip.
- for(let i=0;i<4;i++){
-  const fx=x+(i-1.5)*.052;
-  limbBetween([fx,y-.045,z-.025],[fx+side*.012,y-.125,z+.025],.027,gloveMat);
-  ellipsoid(fx+side*.012,y-.125,z+.025,.027,.03,.028,gloveMat);
- }
- limbBetween([x-side*.09,y+.012,z],[x-side*.13,y-.055,z+.035],.032,gloveMat);
- ellipsoid(x-side*.13,y-.055,z+.035,.032,.035,.032,gloveMat);
-}
-// Sleeves rise from the lower corners into both wrists; the hands sit directly
-// against the rifle's grip and fore-end, not as separate floating props.
-limbBetween([.48,-.72,.52],[.18,-.18,.12],.115,sleeveMat);
-limbBetween([-.48,-.72,.52],[-.24,-.17,.10],.115,sleeveMat);
-limbBetween([.19,-.22,.13],[.15,-.14,.08],.12,cuffMat);
-limbBetween([-.25,-.21,.12],[-.23,-.13,.06],.12,cuffMat);
-addGlovedHand(.12,-.12,.075,1);
-addGlovedHand(-.23,-.11,.025,-1);
+// Use a rigged FPS arm model rather than primitive shapes, so the rifle is held by real hands.
+const handsGroup=new THREE.Group();camera.add(handsGroup);handsGroup.position.set(.08,-.34,-1.02);handsGroup.visible=false;
+let armsMixer=null;
+wildlifeLoader.load('./assets/arms/fps_demo_arms.glb',g=>{
+ const model=g.scene;
+ const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
+ const fit=.82/Math.max(size.x,size.y,size.z,.001);
+ model.scale.setScalar(fit);model.position.copy(center).multiplyScalar(-fit);
+ model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.roughness=Math.min(o.material.roughness??.8,.9)}}});
+ handsGroup.add(model);
+ const clips=g.animations||[],idle=clips.find(a=>/idle|assault|assualt|rifle|hold/i.test(a.name));
+ if(idle){armsMixer=new THREE.AnimationMixer(model);armsMixer.clipAction(idle).play()}
+ handsGroup.visible=true;
+},undefined,()=>{handsGroup.visible=false;console.warn('Rigged first-person arms failed to load')});
 const weaponGroup=new THREE.Group();camera.add(weaponGroup);
 // Keep the firearm inside the mobile camera frustum, below the reticle.
 weaponGroup.position.set(.08,-.34,-1.02);weaponGroup.visible=false;
@@ -142,7 +130,7 @@ function shoot(){if(!active||performance.now()-lastShot<weapon.rate)return;lastS
 $('fire').addEventListener('pointerdown',e=>{e.preventDefault();shoot()});$('again').onclick=()=>location.reload();
 const look=$('look');look.addEventListener('pointerdown',e=>{lookOn=true;lastX=e.clientX;lastY=e.clientY;look.setPointerCapture(e.pointerId)});look.addEventListener('pointermove',e=>{if(!lookOn)return;let dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.004;pitch=THREE.MathUtils.clamp(pitch-dy*.003,-.7,.55);camera.rotation.set(pitch,yaw,0,'YXZ')});['pointerup','pointercancel'].forEach(ev=>look.addEventListener(ev,()=>lookOn=false));
 const joy=$('joy'),stick=$('stick');function joyMove(e){const r=joy.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,max=34,l=Math.hypot(dx,dy),k=Math.min(1,max/Math.max(1,l));joyX=dx*k/max;joyY=dy*k/max;stick.style.transform='translate('+dx*k+'px,'+dy*k+'px)'}joy.addEventListener('pointerdown',e=>{joy.setPointerCapture(e.pointerId);joyMove(e)});joy.addEventListener('pointermove',e=>{if(e.buttons)joyMove(e)});['pointerup','pointercancel'].forEach(ev=>joy.addEventListener(ev,()=>{joyX=joyY=0;stick.style.transform=''}));$('run').onclick=()=>{run=!run;$('run').textContent=run?'WALK':'RUN'};
-let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000);last=now;if(active){const speed=run?6.5:3.3;camera.position.x+=Math.sin(yaw)*(-joyY)*speed*dt+Math.cos(yaw)*joyX*speed*dt;camera.position.z+=Math.cos(yaw)*(-joyY)*speed*dt-Math.sin(yaw)*joyX*speed*dt;camera.position.y=1.7+Math.sin(now*.006)*.012;
+let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000);last=now;if(armsMixer)armsMixer.update(dt);if(active){const speed=run?6.5:3.3;camera.position.x+=Math.sin(yaw)*(-joyY)*speed*dt+Math.cos(yaw)*joyX*speed*dt;camera.position.z+=Math.cos(yaw)*(-joyY)*speed*dt-Math.sin(yaw)*joyX*speed*dt;camera.position.y=1.7+Math.sin(now*.006)*.012;
  for(const a of animalList){if(!a.alive)continue;if(a.model.userData.mixer)a.model.userData.mixer.update(dt);const dx=camera.position.x-a.model.position.x,dz=camera.position.z-a.model.position.z,d=Math.hypot(dx,dz);a.age+=dt;if(a.flinch>0){a.flinch-=dt;a.model.position.z-=.22*dt;a.model.position.y=.08+Math.abs(Math.sin(now*.03))*.08;continue}a.model.position.y=.025+Math.abs(Math.sin(now*.012+a.phase))*.055;a.model.rotation.z=Math.sin(now*.009+a.phase)*.018;if(a.age<4.5){a.model.position.y=.02+Math.sin(now*.002+a.phase)*.025;continue}a.attackTimer=Math.max(0,a.attackTimer-dt);if(d>2.3){if(a.model.userData.idle?.isRunning())a.model.userData.idle.stop();if(a.model.userData.attack?.isRunning())a.model.userData.attack.stop();if(a.model.userData.walk&&!a.model.userData.walk.isRunning())a.model.userData.walk.reset().play();const sp=a.kind==='bear'?1.5:a.kind==='tiger'?2.1:1.7;a.model.position.x+=dx/d*sp*dt;a.model.position.z+=dz/d*sp*dt;a.model.lookAt(camera.position.x,a.model.position.y,camera.position.z);if(!a.model.userData.walk)a.model.userData.legs.forEach((l,i)=>l.rotation.x=Math.sin(now*.009+i*Math.PI)*.48)}else if(a.attackTimer<=0){a.attackTimer=1.05;if(a.model.userData.walk)a.model.userData.walk.stop();if(a.model.userData.attack)a.model.userData.attack.reset().play();else{a.model.position.z+=.32;a.model.rotation.x=-.18}health=Math.max(0,health-20);$('health').textContent=Math.ceil(health);toast('BEAST ATTACKING');if(health<=0){active=false;$('endText').textContent='A '+a.kind+' caught you in the wilderness. Your hunt is over.';$('end').style.display='grid'}}}
  spawnTimer+=dt;if(spawnTimer>16&&animalList.filter(a=>a.alive).length<2){spawnAnimal();spawnTimer=0}
 }
