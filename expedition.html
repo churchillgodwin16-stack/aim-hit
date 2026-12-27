@@ -85,24 +85,32 @@ function makeBeast(kind){
 }
 const species=['wolf','boar','deer','bear','tiger'];let availableSpecies=[];function spawnAnimal(){if(!availableSpecies.length)return;const kind=availableSpecies[Math.floor(rnd()*availableSpecies.length)],model=makeBeast(kind);if(!model)return;const side=(rnd()-.5)*18;model.position.set(camera.position.x+side,.0,camera.position.z-52-rnd()*28);model.lookAt(camera.position.x,model.position.y,camera.position.z);scene.add(model);animalList.push({model,kind,hp:kind==='bear'?190:kind==='tiger'?150:kind==='boar'?105:90,alive:true,age:0,attack:0,flinch:0,phase:rnd()*6,attackTimer:0,baseY:0});}
 Promise.all(animalLoads).then(()=>{availableSpecies=species.filter(k=>animalTemplates[k]);if(availableSpecies.length){spawnAnimal();setTimeout(()=>{if(active)spawnAnimal()},2600);setTimeout(()=>{if(active)spawnAnimal()},8200)}else{active=false;$('endText').textContent='The 3D wildlife models could not be loaded. No substitute animals will be shown.';$('end').style.display='grid';$('again').style.display='none'}});
-// First-person gloved forearms keep the firearm visibly held rather than floating.
-const handsGroup=new THREE.Group();camera.add(handsGroup);
-const sleeveMat=new THREE.MeshStandardMaterial({color:0x41483b,roughness:.94});
-const gloveMat=new THREE.MeshStandardMaterial({color:0x292c27,roughness:.86});
-const cuffMat=new THREE.MeshStandardMaterial({color:0x65614c,roughness:.9});
-function limbBetween(a,b,r,material){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A),mesh=new THREE.Mesh(new THREE.CylinderGeometry(r*.82,r,d.length(),12),material);mesh.position.copy(A).add(B).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());handsGroup.add(mesh);return mesh}
-function ellipsoid(x,y,z,sx,sy,sz,material){const m=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);handsGroup.add(m);return m}
+// First-person gloved arms are aligned to the firearm's local viewmodel space.
+const handsGroup=new THREE.Group();camera.add(handsGroup);handsGroup.position.set(.08,-.34,-1.02);
+const sleeveMat=new THREE.MeshStandardMaterial({color:0x59604a,roughness:.96});
+const gloveMat=new THREE.MeshStandardMaterial({color:0x4a493b,roughness:.88});
+const cuffMat=new THREE.MeshStandardMaterial({color:0x34392e,roughness:.92});
+function limbBetween(a,b,r,material){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A),mesh=new THREE.Mesh(new THREE.CylinderGeometry(r*.82,r,d.length(),14),material);mesh.position.copy(A).add(B).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());handsGroup.add(mesh);return mesh}
+function ellipsoid(x,y,z,sx,sy,sz,material){const m=new THREE.Mesh(new THREE.SphereGeometry(1,18,14),material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);handsGroup.add(m);return m}
 function addGlovedHand(x,y,z,side){
- ellipsoid(x,y,z,.125,.09,.075,gloveMat);
- for(let i=0;i<4;i++){const fx=x+side*(.055+i*.012),fy=y-.035-i*.006;limbBetween([fx,fy,z-.012],[fx+side*.035,fy-.045,z-.025],.022,gloveMat)}
- limbBetween([x-side*.07,y+.015,z],[x-side*.12,y-.045,z-.025],.027,gloveMat);
+ ellipsoid(x,y,z,.135,.092,.085,gloveMat);
+ // Four visible curled fingers wrap below the receiver/foregrip.
+ for(let i=0;i<4;i++){
+  const fx=x+(i-1.5)*.052;
+  limbBetween([fx,y-.045,z-.025],[fx+side*.012,y-.125,z+.025],.027,gloveMat);
+  ellipsoid(fx+side*.012,y-.125,z+.025,.027,.03,.028,gloveMat);
+ }
+ limbBetween([x-side*.09,y+.012,z],[x-side*.13,y-.055,z+.035],.032,gloveMat);
+ ellipsoid(x-side*.13,y-.055,z+.035,.032,.035,.032,gloveMat);
 }
-limbBetween([.52,-1.04,-.42],[.22,-.55,-.91],.105,sleeveMat);
-limbBetween([-.52,-1.04,-.42],[-.22,-.54,-.91],.105,sleeveMat);
-limbBetween([.24,-.59,-.86],[.21,-.53,-.94],.112,cuffMat);
-limbBetween([-.24,-.58,-.86],[-.21,-.52,-.94],.112,cuffMat);
-addGlovedHand(.17,-.50,-.91,1);
-addGlovedHand(-.20,-.47,-.99,-1);
+// Sleeves rise from the lower corners into both wrists; the hands sit directly
+// against the rifle's grip and fore-end, not as separate floating props.
+limbBetween([.48,-.72,.52],[.18,-.18,.12],.115,sleeveMat);
+limbBetween([-.48,-.72,.52],[-.24,-.17,.10],.115,sleeveMat);
+limbBetween([.19,-.22,.13],[.15,-.14,.08],.12,cuffMat);
+limbBetween([-.25,-.21,.12],[-.23,-.13,.06],.12,cuffMat);
+addGlovedHand(.12,-.12,.075,1);
+addGlovedHand(-.23,-.11,.025,-1);
 const weaponGroup=new THREE.Group();camera.add(weaponGroup);
 // Keep the firearm inside the mobile camera frustum, below the reticle.
 weaponGroup.position.set(.08,-.34,-1.02);weaponGroup.visible=false;
