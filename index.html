@@ -5,40 +5,64 @@
 body{background:radial-gradient(ellipse at 50% -12%,#39463e 0,#1a2420 35%,#0b100f 78%);padding:calc(17px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}
 .wrap{width:min(760px,100%);margin:auto}.brand{font-size:11px;font-weight:1000;letter-spacing:.28em;color:#d8d0b3}.brand span{color:#a9c58d}
 .hero{padding:18px 0 13px}.eyebrow{font-size:9px;letter-spacing:.22em;color:#b7c1ad;font-weight:900}.hero h1{font-size:clamp(37px,10vw,62px);line-height:.94;letter-spacing:-.055em;margin:12px 0}.hero p{color:#bac4bb;font-size:13px;line-height:1.55;max-width:520px}
-.section{font-size:10px;letter-spacing:.2em;color:#d8c99e;font-weight:950;margin:20px 0 10px}.guns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.gun{border:1px solid #d6d3c333;border-radius:15px;background:linear-gradient(155deg,#28332e,#121a17 78%);padding:9px;text-align:left;color:#fff;min-height:174px;position:relative;overflow:hidden;box-shadow:inset 0 1px #ffffff0c,0 10px 22px #0003}
-.gun.selected{border:1.5px solid #dfce9a;background:linear-gradient(155deg,#39463a,#17221b 78%);box-shadow:0 0 0 1px #dfce9a22,0 12px 26px #0005}
-.preview{height:105px;width:100%;position:relative;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#65716855,#151d19 70%);border:1px solid #ffffff0a}
+.section{font-size:10px;letter-spacing:.2em;color:#d8c99e;font-weight:950;margin:20px 0 10px}.guns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gun{border:1px solid #d6d3c344;border-radius:16px;background:linear-gradient(155deg,#26312c,#0d1411 78%);padding:10px;text-align:left;color:#fff;min-height:245px;position:relative;overflow:hidden;box-shadow:inset 0 1px #ffffff10,0 12px 28px #0005}
+.gun.selected{border:1.5px solid #dfce9a;background:linear-gradient(155deg,#39463a,#17221b 78%);box-shadow:0 0 0 1px #dfce9a33,0 12px 28px #0006}
+.gunhead{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 8px}.gunhead b{font-size:10px;letter-spacing:.12em}.gunhead em{font-style:normal;font-size:7px;color:#d7c99f;letter-spacing:.1em}
+.preview{height:175px;width:100%;position:relative;border-radius:11px;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#84908766,#151d19 72%);border:1px solid #ffffff12;box-shadow:inset 0 0 32px #0008}
 .preview canvas{display:block;width:100%;height:100%}.preview .loading{position:absolute;inset:0;display:grid;place-items:center;color:#aab5a9;font-size:8px;letter-spacing:.13em;font-weight:800;background:linear-gradient(120deg,transparent,#ffffff08,transparent)}
-.gun b{display:block;font-size:11px;letter-spacing:.07em;margin:9px 2px 0}.gun small{display:block;color:#b8c3b8;font-size:9px;margin:4px 2px 1px;line-height:1.35}.chosen{position:absolute;right:9px;top:9px;border-radius:20px;padding:4px 7px;background:#d9c99b;color:#172018;font-size:7px;letter-spacing:.1em;font-weight:1000;opacity:0}.gun.selected .chosen{opacity:1}
-.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.scene{height:105px;border:1px solid #d8d0ad44;border-radius:12px;overflow:hidden;position:relative;color:white;text-align:left;padding:0;background:#26382c}.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 22%,#07100ddd)}.scene.forest{background:linear-gradient(155deg,#9ab3a1 0 39%,#496e4c 40% 57%,#1d3626 58%)}.scene.savannah{background:linear-gradient(160deg,#d9bf8b 0 45%,#aa975a 46% 66%,#6c7140 67%)}.scene.snow{background:linear-gradient(160deg,#c3d6df 0 43%,#819b9c 44% 61%,#41595b 62%)}.scene span{position:absolute;bottom:10px;left:9px;font-size:9px;font-weight:950;letter-spacing:.08em}.scene.selected{outline:2px solid #e3d19b;outline-offset:2px}
+.gun small{display:block;color:#b8c3b8;font-size:9px;margin:9px 2px 2px;line-height:1.35}.chosen{position:absolute;right:10px;top:39px;border-radius:20px;padding:4px 7px;background:#d9c99b;color:#172018;font-size:7px;letter-spacing:.1em;font-weight:1000;opacity:0}.gun.selected .chosen{opacity:1}
+.environment{position:relative;border:1px solid #d6c99b66;border-radius:17px;overflow:hidden;height:240px;background:#18231c;box-shadow:0 14px 35px #0007}
+.envslide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .8s ease,transform 5s ease;transform:scale(1.04)}
+.envslide.active{opacity:1;transform:scale(1.12)}
+.envslide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07100bd9 0%,#07100b66 52%,#07100b05 100%),linear-gradient(0deg,#07100bc9,transparent 55%)}
+.envinfo{position:absolute;z-index:2;left:18px;bottom:18px;max-width:72%}.envkicker{font-size:8px;letter-spacing:.22em;color:#e0d3aa;font-weight:900}.envinfo h3{font-size:25px;line-height:1;margin:8px 0 6px;letter-spacing:-.04em}.envinfo p{font-size:10px;line-height:1.4;color:#e0e4db;margin:0}
+.envcontrols{position:absolute;z-index:3;right:13px;bottom:15px;display:flex;gap:8px}.envarrow{width:39px;height:39px;border-radius:50%;border:1px solid #ffffff77;background:#111b18bb;color:white;font-size:21px;backdrop-filter:blur(8px)}
+.envdots{position:absolute;z-index:3;right:17px;top:16px;display:flex;gap:6px}.envdot{width:7px;height:7px;border-radius:50%;background:#ffffff66;border:0;padding:0}.envdot.active{background:#e5d7aa;transform:scale(1.35)}
+@media(min-width:560px){.guns{grid-template-columns:repeat(3,1fr)}.gun{min-height:265px}.preview{height:190px}}
 .enter{width:100%;margin-top:18px;border:0;border-radius:13px;padding:17px;background:linear-gradient(100deg,#e5d7aa,#a9c18b);color:#172218;font-weight:1000;letter-spacing:.18em;font-size:12px}.note{text-align:center;color:#98a38f;font-size:9px;margin-top:12px}
 @media(min-width:560px){.guns{grid-template-columns:repeat(3,1fr)}.gun{min-height:185px}.preview{height:116px}}
 </style></head><body><main class="wrap"><div class="brand">AIM <span>&</span> HIT <span style="color:#d8d0b3">/ ARMOURY</span></div>
 <section class="hero"><div class="eyebrow">WEAPON SHOWROOM · WILDERNESS EXPEDITION</div><h1>Choose your<br>weapon. Enter wild.</h1><p>Explore the weapon collection, inspect each 3D model, and choose the firearm you want to carry into the wilderness.</p></section>
 <div class="section">01 / WEAPON SHOWROOM</div><div class="guns" id="guns">
-<button class="gun selected" data-gun="rifle"><span class="chosen">SELECTED</span><div class="preview" id="preview-rifle"><div class="loading">LOADING 3D MODEL</div></div><b>SPORT RIFLE</b><small>Balanced handling · steady aim</small></button>
-<button class="gun" data-gun="shotgun"><span class="chosen">SELECTED</span><div class="preview" id="preview-shotgun"><div class="loading">LOADING 3D MODEL</div></div><b>DOUBLE BARREL</b><small>Heavy close-range impact</small></button>
-<button class="gun" data-gun="pistol"><span class="chosen">SELECTED</span><div class="preview" id="preview-pistol"><div class="loading">LOADING 3D MODEL</div></div><b>SERVICE PISTOL</b><small>Compact · quick handling</small></button>
-<button class="gun" data-gun="sniper"><span class="chosen">SELECTED</span><div class="preview" id="preview-sniper"><div class="loading">LOADING 3D MODEL</div></div><b>PRECISION RIFLE</b><small>Long-range accuracy · high power</small></button>
-<button class="gun" data-gun="smg"><span class="chosen">SELECTED</span><div class="preview" id="preview-smg"><div class="loading">LOADING 3D MODEL</div></div><b>COMPACT SMG</b><small>Fast firing · rapid response</small></button>
+<button class="gun selected" data-gun="rifle"><div class="gunhead"><b>SPORT RIFLE</b><em>01 / RIFLE</em></div><span class="chosen">SELECTED</span><div class="preview" id="preview-rifle"><div class="loading">LOADING REAL 3D MODEL</div></div><small>Balanced handling · steady aim</small></button>
+<button class="gun" data-gun="shotgun"><div class="gunhead"><b>DOUBLE BARREL</b><em>02 / SHOTGUN</em></div><span class="chosen">SELECTED</span><div class="preview" id="preview-shotgun"><div class="loading">LOADING REAL 3D MODEL</div></div><small>Heavy close-range impact</small></button>
+<button class="gun" data-gun="pistol"><div class="gunhead"><b>SERVICE PISTOL</b><em>03 / PISTOL</em></div><span class="chosen">SELECTED</span><div class="preview" id="preview-pistol"><div class="loading">LOADING REAL 3D MODEL</div></div><small>Compact · quick handling</small></button>
+<button class="gun" data-gun="sniper"><div class="gunhead"><b>PRECISION RIFLE</b><em>04 / SNIPER</em></div><span class="chosen">SELECTED</span><div class="preview" id="preview-sniper"><div class="loading">LOADING REAL 3D MODEL</div></div><small>Long-range accuracy · high power</small></button>
+<button class="gun" data-gun="smg"><div class="gunhead"><b>COMPACT SMG</b><em>05 / SMG</em></div><span class="chosen">SELECTED</span><div class="preview" id="preview-smg"><div class="loading">LOADING REAL 3D MODEL</div></div><small>Fast firing · rapid response</small></button>
 </div>
-<div class="section">02 / CHOOSE YOUR WILDERNESS</div><div class="scenes" id="scenes"><button class="scene forest selected" data-scene="forest"><span>GREEN FOREST</span></button><button class="scene savannah" data-scene="savannah"><span>OPEN SAVANNAH</span></button><button class="scene snow" data-scene="snow"><span>FROST VALLEY</span></button></div>
+<div class="section">02 / EXPLORE THE WILDERNESS</div><section class="environment" id="environment" aria-label="Choose wilderness environment">
+<div class="envslide active" data-scene="forest" style="background-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=88')"></div>
+<div class="envslide" data-scene="savannah" style="background-image:url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=88')"></div>
+<div class="envslide" data-scene="snow" style="background-image:url('https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=1600&q=88')"></div>
+<div class="envslide" data-scene="rainforest" style="background-image:url('https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1600&q=88')"></div>
+<div class="envslide" data-scene="highlands" style="background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=88')"></div>
+<div class="envdots" id="envdots"><button class="envdot active" aria-label="Forest"></button><button class="envdot" aria-label="Savannah"></button><button class="envdot" aria-label="Snow valley"></button><button class="envdot" aria-label="Rainforest"></button><button class="envdot" aria-label="Highlands"></button></div>
+<div class="envinfo"><div class="envkicker">SELECT YOUR HUNTING GROUND</div><h3 id="envtitle">GREEN FOREST</h3><p id="envdesc">Dense woodland, deep shadows and open forest trails.</p></div>
+<div class="envcontrols"><button class="envarrow" id="envprev" aria-label="Previous environment">‹</button><button class="envarrow" id="envnext" aria-label="Next environment">›</button></div>
+</section>
 <button class="enter" id="enter">ENTER THE WILDERNESS →</button><div class="note">3D weapon previews · Select your equipment before entering.</div></main>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-let gun='rifle',sceneChoice='forest';
+let gun='rifle',sceneChoice='forest',envIndex=0;
+const environments=[['forest','GREEN FOREST','Dense woodland, deep shadows and open forest trails.'],['savannah','OPEN SAVANNAH','Wide golden grasslands, scattered acacia and distant horizons.'],['snow','FROST VALLEY','Cold alpine wilderness with snow-covered ridges and pine forests.'],['rainforest','TROPICAL RAINFOREST','Thick tropical canopy, humid green valleys and wild trails.'],['highlands','ROCKY HIGHLANDS','Dramatic mountain slopes, rugged ridges and open valleys.']];
+const slides=[...document.querySelectorAll('.envslide')],dots=[...document.querySelectorAll('.envdot')];
+function showEnvironment(i){envIndex=(i+environments.length)%environments.length;sceneChoice=environments[envIndex][0];slides.forEach((x,n)=>x.classList.toggle('active',n===envIndex));dots.forEach((x,n)=>x.classList.toggle('active',n===envIndex));document.getElementById('envtitle').textContent=environments[envIndex][1];document.getElementById('envdesc').textContent=environments[envIndex][2]}
+document.getElementById('envprev').addEventListener('click',()=>showEnvironment(envIndex-1));
+document.getElementById('envnext').addEventListener('click',()=>showEnvironment(envIndex+1));
+dots.forEach((d,i)=>d.addEventListener('click',()=>showEnvironment(i)));
+let envTimer=setInterval(()=>showEnvironment(envIndex+1),5200);
+document.getElementById('environment').addEventListener('touchstart',()=>clearInterval(envTimer),{passive:true});
 document.querySelectorAll('[data-gun]').forEach(b=>b.addEventListener('click',()=>{gun=b.dataset.gun;document.querySelectorAll('[data-gun]').forEach(x=>x.classList.toggle('selected',x===b))}));
-document.querySelectorAll('[data-scene]').forEach(b=>b.addEventListener('click',()=>{sceneChoice=b.dataset.scene;document.querySelectorAll('[data-scene]').forEach(x=>x.classList.toggle('selected',x===b))}));
 document.getElementById('enter').addEventListener('click',()=>location.href='./expedition.html?gun='+encodeURIComponent(gun)+'&scene='+encodeURIComponent(sceneChoice));
 const models={pistol:'https://cdn.3dassets.dev/assets/33296/v1/model.glb',shotgun:'https://cdn.3dassets.dev/assets/33315/v1/model.glb',rifle:'https://cdn.3dassets.dev/assets/33323/v1/model.glb',sniper:'https://cdn.3dassets.dev/assets/33335/v1/model.glb',smg:'https://cdn.3dassets.dev/assets/33326/v1/model.glb'};
 const loader=new GLTFLoader(),previews=[];
 function createPreview(kind){
  const host=document.getElementById('preview-'+kind),renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.setSize(host.clientWidth,host.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;host.appendChild(renderer.domElement);
- const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,host.clientWidth/host.clientHeight,.01,100);camera.position.set(0,.65,4.1);camera.lookAt(0,0,0);
+ const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,host.clientWidth/host.clientHeight,.01,100);camera.position.set(0,.12,3.5);camera.lookAt(0,0,0);
  scene.add(new THREE.HemisphereLight(0xe8eee7,0x313a33,2.1));const key=new THREE.DirectionalLight(0xffe6c2,3.1);key.position.set(-3,4,4);scene.add(key);const rim=new THREE.DirectionalLight(0x9eb8ce,2.2);rim.position.set(3,1,-4);scene.add(rim);
  const floor=new THREE.Mesh(new THREE.CircleGeometry(1.35,48),new THREE.MeshBasicMaterial({color:0x758176,transparent:true,opacity:.12}));floor.rotation.x=-Math.PI/2;floor.position.y=-.82;scene.add(floor);
  const item={kind,host,renderer,scene,camera,model:null,failed:false};previews.push(item);
@@ -46,11 +70,11 @@ function createPreview(kind){
   const model=g.scene;const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
   model.position.sub(center);const max=Math.max(size.x,size.y,size.z);model.scale.setScalar(2.65/Math.max(max,.001));
   model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.metalness=Math.max(o.material.metalness||0,.28);o.material.roughness=Math.min(o.material.roughness??.7,.62)}}});
-  model.rotation.y=Math.PI/2;scene.add(model);item.model=model;const loading=host.querySelector('.loading');if(loading)loading.remove();renderer.render(scene,camera);
+  model.rotation.y=0;scene.add(model);item.model=model;const loading=host.querySelector('.loading');if(loading)loading.remove();renderer.render(scene,camera);
  },undefined,()=>{const loading=host.querySelector('.loading');if(loading)loading.textContent='3D MODEL UNAVAILABLE';item.failed=true;});
 }
 for(const kind of Object.keys(models))createPreview(kind);
-function draw(){requestAnimationFrame(draw);for(const p of previews){if(p.model){p.model.rotation.y+=.0018;p.renderer.render(p.scene,p.camera)}}}
+function draw(){requestAnimationFrame(draw);const t=performance.now()*.00042;for(const p of previews){if(p.model){p.model.rotation.y=Math.sin(t+(p.kind.length*.7))*.92;p.model.rotation.x=Math.sin(t*.55)*.035;p.renderer.render(p.scene,p.camera)}}}
 draw();
 addEventListener('resize',()=>{for(const p of previews){const w=p.host.clientWidth,h=p.host.clientHeight;p.renderer.setSize(w,h,false);p.camera.aspect=w/h;p.camera.updateProjectionMatrix()}});
 </script></body></html>
