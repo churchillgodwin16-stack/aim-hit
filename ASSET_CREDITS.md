@@ -21,3 +21,34 @@ The game uses recorded audio files from the public repository https://github.com
 - License: CC0 1.0
 
 Runtime asset hosting means these models and sounds require an internet connection. A future packaging pass can bundle optimized copies locally to reduce external dependencies and improve load reliability.
+
+
+## Wilderness Expedition — wildlife and woodland assets
+
+### 3D environment
+
+- Oak woodland glade, a mixed woodland scene with varied tree species, deadwood, rocks, ferns and moss: https://cdn.3dassets.dev/assets/3884/v1/model.glb
+- Asset details and CC0 1.0 license: https://3dassets.dev/assets/temperate-forest-ecology-oak-woodland-gl-d28b8a78-starter-scene
+
+The scene is streamed as nearby tiles around the player so the reserve continues as the player explores.
+
+### Wildlife models
+
+All listed models are CC0 1.0:
+
+- Red deer stag: https://cdn.3dassets.dev/assets/30203/v1/model.glb — https://3dassets.dev/assets/exotic-wildlife-hd-red-deer-stag-82f8d92a
+- Forest boar, jointed with idle/head-turn animation: https://cdn.3dassets.dev/assets/32710/v1/model.glb — https://3dassets.dev/assets/fps-survival-forest-outpost-creature-boar-2eae041a
+- Timber wolf, jointed with idle/head-turn animation: https://cdn.3dassets.dev/assets/32709/v1/model.glb — https://3dassets.dev/assets/fps-survival-forest-outpost-creature-wolf-4be4d311
+- Bengal tiger: https://cdn.3dassets.dev/assets/30200/v1/model.glb — https://3dassets.dev/assets/exotic-wildlife-hd-bengal-tiger-cbb738df
+- Grizzly bear: https://cdn.3dassets.dev/assets/30206/v1/model.glb — https://3dassets.dev/assets/exotic-wildlife-hd-grizzly-bear-0638d906
+
+### Wildlife audio
+
+- Red deer calls: British Library recording hosted by Wikimedia Commons, reuse permission verified through Wikimedia VRT.
+- Boar growls: “Boar.Grwls(1).ogg” by GrWolf1129, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Boar.Grwls(1).ogg
+- Wolf howls: U.S. Fish & Wildlife Service recording, public domain — https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg
+- Bear growl: “Bear growl.ogg” by Shizhao, CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Bear_growl.ogg
+- Tiger roar: “Full Short Tiger Roar 06”, SFXMint, CC0 1.0 — https://sfxmint.com/sounds/short-tiger-roar-06
+- Forest birdsong: BlackBirdsHelloHelloHowAreYou.mp3, CC0 collection — https://github.com/baziez/free-effects
+
+Animal calls are triggered at intervals when wildlife is within hearing range; the forest birdsong is a quiet ambient layer. The tiger clip is a generated game sound effect, not a field recording.
