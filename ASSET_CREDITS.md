@@ -20,7 +20,7 @@ The game uses recorded audio files from the public repository https://github.com
 - Sound library: https://opengameart.org/content/the-free-firearm-sound-library
 - License: CC0 1.0
 
-Wildlife models are bundled into the GitHub Pages build. The forest panorama, woodland environment and dressing props, and ambient/audio files are still loaded from their external source URLs and require an internet connection.
+Wildlife models, the forest HDRI and the PBR forest-floor textures are bundled into the GitHub Pages build. The streamed woodland tile, dressing props and ambient/audio files still load from their external source URLs and require an internet connection.
 
 
 ## Wilderness Expedition — wildlife and woodland assets
@@ -76,7 +76,16 @@ Additional CC0 1.0 environment props from the FPS Survival Forest Outpost pack a
 
 ### 360-degree forest panorama and lighting
 
-- River Walk 2 HDRI by Greg Zaal, Poly Haven, CC0 1.0: https://polyhaven.com/a/river_walk_2
-- 1K HDR runtime file: https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/river_walk_2_1k.hdr
+- Niederwihl Forest HDRI, Poly Haven, CC0 1.0: https://polyhaven.com/a/niederwihl_forest
+- Bundled runtime file: `assets/environment/niederwihl_forest_1k.hdr`
 
-The panorama supplies a natural 360-degree forest backdrop and image-based lighting behind the streamed 3D woodland tiles.
+The sharper forest panorama supplies a continuous natural woodland backdrop and image-based lighting behind the streamed 3D tiles.
+
+### Forest-floor PBR textures
+
+- Forrest Ground 01, Poly Haven, CC0 1.0: https://polyhaven.com/a/forrest_ground_01
+- Diffuse: `assets/environment/forrest_ground_01_diff_1k.jpg`
+- OpenGL normal: `assets/environment/forrest_ground_01_nor_gl_1k.jpg`
+- Roughness: `assets/environment/forrest_ground_01_rough_1k.jpg`
+
+These locally bundled maps replace the plain green ground material with natural leaf litter, soil detail and surface relief.
