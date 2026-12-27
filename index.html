@@ -68,7 +68,7 @@ function createPreview(kind){
  const item={kind,host,renderer,scene,camera,model:null,failed:false};previews.push(item);
  loader.load(models[kind],g=>{
   const model=g.scene;const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
-  model.position.sub(center);const max=Math.max(size.x,size.y,size.z);model.scale.setScalar(1.28/Math.max(max,.001));model.rotation.y=size.x>size.z?Math.PI/2:Math.PI;
+  model.position.sub(center);const max=Math.max(size.x,size.y,size.z);model.scale.setScalar(1.28/Math.max(max,.001));model.rotation.y=size.z>size.x?Math.PI/2:0;
   model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.metalness=Math.max(o.material.metalness||0,.28);o.material.roughness=Math.min(o.material.roughness??.7,.62)}}});
   model.rotation.y=0;scene.add(model);item.model=model;const loading=host.querySelector('.loading');if(loading)loading.remove();renderer.render(scene,camera);
  },undefined,()=>{const loading=host.querySelector('.loading');if(loading)loading.textContent='3D MODEL UNAVAILABLE';item.failed=true;});
