@@ -39,7 +39,7 @@ All listed models are CC0 1.0:
 - Red deer stag: https://cdn.3dassets.dev/assets/30203/v1/model.glb — https://3dassets.dev/assets/exotic-wildlife-hd-red-deer-stag-82f8d92a
 - Forest boar, jointed with idle/head-turn animation: https://cdn.3dassets.dev/assets/32710/v1/model.glb — https://3dassets.dev/assets/fps-survival-forest-outpost-creature-boar-2eae041a
 - Timber wolf, jointed with idle/head-turn animation: https://cdn.3dassets.dev/assets/32709/v1/model.glb — https://3dassets.dev/assets/fps-survival-forest-outpost-creature-wolf-4be4d311
-- Bengal tiger: https://cdn.3dassets.dev/assets/30200/v1/model.glb — https://3dassets.dev/assets/exotic-wildlife-hd-bengal-tiger-cbb738df
+- Bengal tiger standing and prowling poses: https://cdn.3dassets.dev/assets/30200/v1/model.glb and https://cdn.3dassets.dev/assets/30235/v1/model.glb — https://3dassets.dev/packs/exotic-wildlife-hd
 - Grizzly bear: https://cdn.3dassets.dev/assets/30206/v1/model.glb — https://3dassets.dev/assets/exotic-wildlife-hd-grizzly-bear-0638d906
 
 ### Wildlife audio
