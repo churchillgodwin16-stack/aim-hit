@@ -76,6 +76,13 @@ jobs:
           import json, subprocess
           assets = {
               "niederwihl_forest_1k.hdr": ("https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/niederwihl_forest_1k.hdr", b"#?RADIANCE"),
+              "snowy_forest_1k.hdr": ("https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/snowy_forest_1k.hdr", b"#?RADIANCE"),
+              "mpumalanga_veld_1k.hdr": ("https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/mpumalanga_veld_1k.hdr", b"#?RADIANCE"),
+              "rainforest_trail_1k.hdr": ("https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/rainforest_trail_1k.hdr", b"#?RADIANCE"),
+              "alps_field_1k.hdr": ("https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/alps_field_1k.hdr", b"#?RADIANCE"),
+              "snow_01_diff_1k.jpg": ("https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_01/snow_01_diff_1k.jpg", b"\xff\xd8\xff"),
+              "snow_01_nor_gl_1k.jpg": ("https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_01/snow_01_nor_gl_1k.jpg", b"\xff\xd8\xff"),
+              "snow_01_rough_1k.jpg": ("https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_01/snow_01_rough_1k.jpg", b"\xff\xd8\xff"),
               "forrest_ground_01_diff_1k.jpg": ("https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_diff_1k.jpg", b"\xff\xd8\xff"),
               "forrest_ground_01_nor_gl_1k.jpg": ("https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_nor_gl_1k.jpg", b"\xff\xd8\xff"),
               "forrest_ground_01_rough_1k.jpg": ("https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_rough_1k.jpg", b"\xff\xd8\xff"),
