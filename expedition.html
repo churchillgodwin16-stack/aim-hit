@@ -16,6 +16,9 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 const q=new URLSearchParams(location.search),gun=q.get('gun')||'rifle',biome=q.get('scene')||'forest';
 const guns={pistol:{name:'SERVICE PISTOL',rate:360,damage:35,range:48,volume:.75,pitch:1.2,recoil:.09,mag:12},shotgun:{name:'DOUBLE BARREL',rate:780,damage:95,range:24,volume:1,pitch:.55,recoil:.22,mag:2},rifle:{name:'SPORT RIFLE',rate:520,damage:58,range:85,volume:.9,pitch:.8,recoil:.14,mag:8},sniper:{name:'PRECISION RIFLE',rate:950,damage:100,range:140,volume:1,pitch:.42,recoil:.25,mag:5},smg:{name:'COMPACT SMG',rate:125,damage:23,range:55,volume:.68,pitch:1.5,recoil:.055,mag:30}};
 const scenes={forest:{label:'DEEP GREEN FOREST',sky:0x9ab0a0,fog:0x657b69,ground:0x394a35,tree:0x294a30},savannah:{label:'GOLDEN SAVANNAH',sky:0xd4b987,fog:0xbba16e,ground:0x9b814a,tree:0x56643b},snow:{label:'FROST PINE VALLEY',sky:0xb8cbd5,fog:0x9aaeb8,ground:0xc2c9c6,tree:0x405b60}};
@@ -27,6 +30,10 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
 scene.add(new THREE.HemisphereLight(0xe3eadc,0x4b4936,2));const sun=new THREE.DirectionalLight(0xffe4bd,2.1);sun.position.set(-24,38,18);scene.add(sun);
 const mat=(c,r=.9)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),mat(cfg.ground));ground.rotation.x=-Math.PI/2;ground.position.y=-.08;scene.add(ground);
+if(biome==='forest'){
+ const hdr=new RGBELoader();hdr.load('./assets/environment/niederwihl_forest_1k.hdr',t=>{t.mapping=THREE.EquirectangularReflectionMapping;scene.background=t;scene.environment=t;},undefined,()=>{});
+ const tx=new THREE.TextureLoader();tx.load('./assets/environment/forrest_ground_01_diff_1k.jpg',t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(36,36);t.colorSpace=THREE.SRGBColorSpace;ground.material.map=t;ground.material.color.set(0xffffff);ground.material.needsUpdate=true;},undefined,()=>{});
+}
 const trunk=mat(biome==='snow'?0x4d4c43:0x594331),leaves=mat(cfg.tree),leaf2=mat(biome==='savannah'?0x7d8044:0x355c3b);
 let seed=9381;const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
 function makeTree(x,z){const g=new THREE.Group();let h=4+rnd()*5;const t=new THREE.Mesh(new THREE.CylinderGeometry(.16,.38,h,8),trunk);t.position.y=h/2;g.add(t);for(let j=0;j<4;j++){const c=new THREE.Mesh(new THREE.ConeGeometry(1.7-j*.2,2.8,7),j%2?leaf2:leaves);c.position.y=h*.53+j*.85;c.scale.set(1.1,1,.9);g.add(c)}g.position.set(x,0,z);scene.add(g)}
@@ -34,9 +41,23 @@ for(let i=0;i<135;i++){let x=(rnd()-.5)*180,z=-rnd()*155-7;if(Math.abs(x)<7&&z>-
 // distant layered ridgelines and low brush
 for(let i=0;i<70;i++){const bush=new THREE.Mesh(new THREE.IcosahedronGeometry(.5+rnd()*.8,1),mat(biome==='snow'?0x607a79:biome==='savannah'?0x777846:0x304b32));bush.position.set((rnd()-.5)*95,.3,-rnd()*125);bush.scale.y=.55;scene.add(bush)}
 // Handmade detailed animal rigs; always available, even when offline.
-const animalList=[];const fur=mat(0x876444),darkFur=mat(0x4a392c),cream=mat(0xcab28d),black=mat(0x171714),eyeMat=new THREE.MeshStandardMaterial({color:0xffd7a0,emissive:0x442200});
+const animalList=[],animalTemplates={};const wildlifeLoader=new GLTFLoader();
+for(const kind of ['deer','boar','wolf','tiger','bear'])wildlifeLoader.load('./assets/wildlife/'+kind+'.glb',g=>{animalTemplates[kind]=g;},undefined,()=>{});
+const fur=mat(0x876444),darkFur=mat(0x4a392c),cream=mat(0xcab28d),black=mat(0x171714),eyeMat=new THREE.MeshStandardMaterial({color:0xffd7a0,emissive:0x442200});
 function mesh(parent,geo,material,pos,scale,rot){const m=new THREE.Mesh(geo,material);m.position.set(...pos);if(scale)m.scale.set(...scale);if(rot)m.rotation.set(...rot);m.castShadow=true;parent.add(m);return m}
-function makeBeast(kind){const g=new THREE.Group(),coat=kind==='wolf'?mat(0x66635b):kind==='boar'?mat(0x514034):kind==='deer'?mat(0x99704a):kind==='bear'?mat(0x514033):mat(0xc58b48),belly=kind==='wolf'?mat(0xb2a99a):cream;
+function makeBeast(kind){
+ if(animalTemplates[kind]){
+  const source=animalTemplates[kind],model=SkeletonUtils.clone(source.scene),bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
+  const heights={deer:2.0,boar:1.2,wolf:1.15,tiger:1.35,bear:1.5},scale=(heights[kind]||1.3)/Math.max(size.y,.01);
+  model.scale.setScalar(scale);model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  const wrapper=new THREE.Group();wrapper.add(model);const mixer=new THREE.AnimationMixer(model),clips=source.animations||[];
+  const findClip=words=>clips.find(cl=>words.some(w=>cl.name.toLowerCase().includes(w)));
+  const walkClip=findClip(['walk','run','trot','gallop']),idleClip=findClip(['idle','stand']);
+  const walk=walkClip?mixer.clipAction(walkClip):null,idle=idleClip?mixer.clipAction(idleClip):null;
+  if(walk){walk.setLoop(THREE.LoopRepeat,Infinity);walk.play()}else if(idle){idle.setLoop(THREE.LoopRepeat,Infinity);idle.play()}
+  wrapper.userData={legs:[],kind,mixer,walk,idle,realModel:true};return wrapper;
+ }
+ const g=new THREE.Group(),coat=kind==='wolf'?mat(0x66635b):kind==='boar'?mat(0x514034):kind==='deer'?mat(0x99704a):kind==='bear'?mat(0x514033):mat(0xc58b48),belly=kind==='wolf'?mat(0xb2a99a):cream;
  const body=mesh(g,new THREE.SphereGeometry(1,20,16),coat,[0,1,0],[kind==='boar'?.72:.55,kind==='bear'?.65:.52,kind==='deer'?.62:.85]);
  mesh(g,new THREE.SphereGeometry(.37,18,14),coat,[0,1.48,-.67],[.76,.85,.9]);
  mesh(g,new THREE.SphereGeometry(.25,16,12),belly,[0,.77,-.12],[.8,.55,.9]);
@@ -68,7 +89,7 @@ $('fire').addEventListener('pointerdown',e=>{e.preventDefault();shoot()});$('aga
 const look=$('look');look.addEventListener('pointerdown',e=>{lookOn=true;lastX=e.clientX;lastY=e.clientY;look.setPointerCapture(e.pointerId)});look.addEventListener('pointermove',e=>{if(!lookOn)return;let dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.004;pitch=THREE.MathUtils.clamp(pitch-dy*.003,-.7,.55);camera.rotation.set(pitch,yaw,0,'YXZ')});['pointerup','pointercancel'].forEach(ev=>look.addEventListener(ev,()=>lookOn=false));
 const joy=$('joy'),stick=$('stick');function joyMove(e){const r=joy.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,max=34,l=Math.hypot(dx,dy),k=Math.min(1,max/Math.max(1,l));joyX=dx*k/max;joyY=dy*k/max;stick.style.transform='translate('+dx*k+'px,'+dy*k+'px)'}joy.addEventListener('pointerdown',e=>{joy.setPointerCapture(e.pointerId);joyMove(e)});joy.addEventListener('pointermove',e=>{if(e.buttons)joyMove(e)});['pointerup','pointercancel'].forEach(ev=>joy.addEventListener(ev,()=>{joyX=joyY=0;stick.style.transform=''}));$('run').onclick=()=>{run=!run;$('run').textContent=run?'WALK':'RUN'};
 let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000);last=now;if(active){const speed=run?6.5:3.3;camera.position.x+=Math.sin(yaw)*(-joyY)*speed*dt+Math.cos(yaw)*joyX*speed*dt;camera.position.z+=Math.cos(yaw)*(-joyY)*speed*dt-Math.sin(yaw)*joyX*speed*dt;camera.position.y=1.7+Math.sin(now*.006)*.012;
- for(const a of animalList){if(!a.alive)continue;const dx=camera.position.x-a.model.position.x,dz=camera.position.z-a.model.position.z,d=Math.hypot(dx,dz);a.age+=dt;if(a.flinch>0){a.flinch-=dt;a.model.position.z+=.12*dt;continue}if(d>2.3){const sp=a.kind==='bear'?1.5:a.kind==='tiger'?2.1:1.7;a.model.position.x+=dx/d*sp*dt;a.model.position.z+=dz/d*sp*dt;a.model.rotation.y=Math.atan2(-dx,-dz);a.model.userData.legs.forEach((l,i)=>l.rotation.x=Math.sin(now*.009+i*Math.PI)*.48)}else{health=Math.max(0,health-20*dt);$('health').textContent=Math.ceil(health);if(health<=0){active=false;$('endText').textContent='A '+a.kind+' caught you in the wilderness. Your hunt is over.';$('end').style.display='grid'}}}
+ for(const a of animalList){if(!a.alive)continue;if(a.model.userData.mixer)a.model.userData.mixer.update(dt);const dx=camera.position.x-a.model.position.x,dz=camera.position.z-a.model.position.z,d=Math.hypot(dx,dz);a.age+=dt;if(a.flinch>0){a.flinch-=dt;a.model.position.z+=.12*dt;continue}if(d>2.3){const sp=a.kind==='bear'?1.5:a.kind==='tiger'?2.1:1.7;a.model.position.x+=dx/d*sp*dt;a.model.position.z+=dz/d*sp*dt;a.model.rotation.y=Math.atan2(-dx,-dz);if(a.model.userData.mixer)a.model.userData.mixer.update(dt);else a.model.userData.legs.forEach((l,i)=>l.rotation.x=Math.sin(now*.009+i*Math.PI)*.48)}else{health=Math.max(0,health-20*dt);$('health').textContent=Math.ceil(health);if(health<=0){active=false;$('endText').textContent='A '+a.kind+' caught you in the wilderness. Your hunt is over.';$('end').style.display='grid'}}}
  spawnTimer+=dt;if(spawnTimer>16&&animalList.filter(a=>a.alive).length<2){spawnAnimal();spawnTimer=0}
 }
 if(flashTime>0){flashTime-=dt;if(flashTime<=0)flash.intensity=0}weaponGroup.position.z=THREE.MathUtils.lerp(weaponGroup.position.z,0,dt*12);weaponGroup.rotation.x=THREE.MathUtils.lerp(weaponGroup.rotation.x,0,dt*10);renderer.render(scene,camera)}
