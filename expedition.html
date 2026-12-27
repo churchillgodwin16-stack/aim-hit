@@ -46,8 +46,6 @@ for(let i=0;i<70;i++){const bush=new THREE.Mesh(new THREE.IcosahedronGeometry(.5
 // Handmade detailed animal rigs; always available, even when offline.
 const animalList=[],animalTemplates={};const wildlifeLoader=new GLTFLoader();
 const animalAssetURLs={deer:'./assets/wildlife/deer.glb',boar:'./assets/wildlife/boar.glb',wolf:'./assets/wildlife/wolf.glb',tiger:'./assets/wildlife/tiger.glb',bear:'./assets/wildlife/bear.glb'};const animalLoads=[];for(const [kind,url] of Object.entries(animalAssetURLs))animalLoads.push(new Promise(resolve=>wildlifeLoader.load(url,g=>{animalTemplates[kind]=g;resolve(true)},undefined,()=>resolve(false))));
-const fur=mat(0x876444),darkFur=mat(0x4a392c),cream=mat(0xcab28d),black=mat(0x171714),eyeMat=new THREE.MeshStandardMaterial({color:0xffd7a0,emissive:0x442200});
-function mesh(parent,geo,material,pos,scale,rot){const m=new THREE.Mesh(geo,material);m.position.set(...pos);if(scale)m.scale.set(...scale);if(rot)m.rotation.set(...rot);m.castShadow=true;parent.add(m);return m}
 function makeBeast(kind){
  if(animalTemplates[kind]){
   const source=animalTemplates[kind],model=SkeletonUtils.clone(source.scene),bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
@@ -61,26 +59,18 @@ function makeBeast(kind){
   if(attack){attack.setLoop(THREE.LoopOnce,1);attack.clampWhenFinished=true}
   wrapper.userData={legs:[],kind,mixer,walk,idle,attack,realModel:true};return wrapper;
  }
- const g=new THREE.Group(),coat=kind==='wolf'?mat(0x66635b):kind==='boar'?mat(0x514034):kind==='deer'?mat(0x99704a):kind==='bear'?mat(0x514033):mat(0xc58b48),belly=kind==='wolf'?mat(0xb2a99a):cream;
- const body=mesh(g,new THREE.SphereGeometry(1,20,16),coat,[0,1,0],[kind==='boar'?.72:.55,kind==='bear'?.65:.52,kind==='deer'?.62:.85]);
- mesh(g,new THREE.SphereGeometry(.37,18,14),coat,[0,1.48,-.67],[.76,.85,.9]);
- mesh(g,new THREE.SphereGeometry(.25,16,12),belly,[0,.77,-.12],[.8,.55,.9]);
- const muzzle=mesh(g,new THREE.SphereGeometry(.2,14,10),kind==='boar'?darkFur:belly,[0,1.39,-1.02],[.8,.62,.7]);
- for(const x of [-.24,.24]){mesh(g,new THREE.SphereGeometry(.065,10,8),black,[x,1.62,-.94],[1,1,.5]);mesh(g,new THREE.SphereGeometry(.035,8,8),eyeMat,[x*1.12,1.65,-.985]);}
- const legs=[];for(const x of [-.37,.37])for(const z of [-.53,.55]){const leg=new THREE.Group();leg.position.set(x,.83,z);mesh(leg,new THREE.CylinderGeometry(.105,.075,.75,10),coat,[0,-.36,0]);mesh(leg,new THREE.SphereGeometry(.12,10,8),darkFur,[0,-.72,-.04],[1,.6,1.25]);g.add(leg);legs.push(leg)}
- if(kind==='deer'){for(const x of [-.2,.2]){mesh(g,new THREE.ConeGeometry(.065,.55,7),cream,[x,1.95,-.66],[.6,1,.6],[0,0,x*1.7]);mesh(g,new THREE.ConeGeometry(.035,.34,6),cream,[x*1.8,2.15,-.66],[1,1,1],[0,0,x>0?-.6:.6])}}
- if(kind==='boar'){mesh(g,new THREE.ConeGeometry(.12,.35,8),cream,[-.22,1.45,-1.1],[.7,1,1],[Math.PI/2,0,.2]);mesh(g,new THREE.ConeGeometry(.12,.35,8),cream,[.22,1.45,-1.1],[.7,1,1],[Math.PI/2,0,-.2])}
- if(kind==='wolf'){for(const x of [-.22,.22])mesh(g,new THREE.ConeGeometry(.13,.38,8),coat,[x,1.95,-.62],[1,1,1],[.1,0,x])}
- if(kind==='bear'){mesh(g,new THREE.SphereGeometry(.18,12,10),coat,[-.27,1.83,-.6]);mesh(g,new THREE.SphereGeometry(.18,12,10),coat,[.27,1.83,-.6])}
- if(kind==='tiger'){for(let i=0;i<7;i++){const stripe=mesh(g,new THREE.BoxGeometry(.045,.8,.14),black,[(i-3)*.13,1.08,.45-Math.abs(i-3)*.05]);stripe.rotation.z=(i%2?-.25:.25)}}
- g.userData.legs=legs;g.userData.kind=kind;g.userData.body=body;g.userData.head=g.children[1];return g}
+ return null;
+}
 const species=['wolf','boar','deer','bear','tiger'];let availableSpecies=[];function spawnAnimal(){if(!availableSpecies.length)return;const kind=availableSpecies[Math.floor(rnd()*availableSpecies.length)],model=makeBeast(kind);if(!model)return;const side=(rnd()-.5)*18;model.position.set(camera.position.x+side,.0,camera.position.z-52-rnd()*28);model.lookAt(camera.position.x,model.position.y,camera.position.z);scene.add(model);animalList.push({model,kind,hp:kind==='bear'?190:kind==='tiger'?150:kind==='boar'?105:90,alive:true,age:0,attack:0,flinch:0,phase:rnd()*6,attackTimer:0,baseY:0});}
 Promise.all(animalLoads).then(()=>{availableSpecies=species.filter(k=>animalTemplates[k]);if(availableSpecies.length){spawnAnimal();setTimeout(()=>{if(active)spawnAnimal()},2600);setTimeout(()=>{if(active)spawnAnimal()},8200)}else{active=false;$('endText').textContent='The 3D wildlife models could not be loaded. No substitute animals will be shown.';$('end').style.display='grid';$('again').style.display='none'}});
-const weaponGroup=new THREE.Group();camera.add(weaponGroup);weaponGroup.visible=false;
+const weaponGroup=new THREE.Group();camera.add(weaponGroup);weaponGroup.position.set(.34,-.32,-.78);weaponGroup.visible=false;
 const weaponAssetURL='./assets/weapons/'+gun+'.glb';
 wildlifeLoader.load(weaponAssetURL,g=>{
- const model=g.scene,b=new THREE.Box3().setFromObject(model),s=b.getSize(new THREE.Vector3()),mid=b.getCenter(new THREE.Vector3()),long=Math.max(s.x,s.y,s.z);
- model.position.sub(mid);model.scale.setScalar(.92/Math.max(long,.001));model.rotation.y=s.x>s.z?Math.PI/2:Math.PI;model.position.set(.34,-.35,-.92);
+ const model=g.scene,b=new THREE.Box3().setFromObject(model),s=b.getSize(new THREE.Vector3()),mid=b.getCenter(new THREE.Vector3()),long=Math.max(s.x,s.y,s.z),fit=.68/Math.max(long,.001);
+ model.scale.setScalar(fit);model.position.copy(mid).multiplyScalar(-fit);
+ if(s.x>=s.z&&s.x>=s.y)model.rotation.y=Math.PI/2;
+ else if(s.y>=s.x&&s.y>=s.z)model.rotation.x=-Math.PI/2;
+ else model.rotation.y=Math.PI;
  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.roughness=Math.min(o.material.roughness??.7,.72)}}});
  weaponGroup.add(model);weaponGroup.visible=true;
 },undefined,()=>{active=false;$('endText').textContent='The selected 3D firearm could not be loaded. Return to the armoury and try again.';$('end').style.display='grid';$('again').style.display='none';});
