@@ -16,6 +16,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Cache bundled wildlife models
+        uses: actions/cache@v4
+        with:
+          path: assets/wildlife/*.glb
+          key: aim-hit-wildlife-models-v1
       - name: Bundle animated wildlife models
         run: |
           mkdir -p assets/wildlife
