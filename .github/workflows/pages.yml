@@ -16,6 +16,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate wilderness expedition JavaScript
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path('expedition.html').read_text()
+          scripts = re.findall(r'<script type="module">(.*?)</script>', html, re.S)
+          if not scripts:
+              raise SystemExit('No expedition module script found')
+          Path('/tmp/expedition.mjs').write_text(scripts[-1])
+          PY
+          node --check /tmp/expedition.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
