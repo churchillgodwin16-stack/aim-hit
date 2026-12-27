@@ -46,9 +46,9 @@ const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,420);camer
 const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;root.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xd9edff,0x29432d,2.1));const sun=new THREE.DirectionalLight(0xffe8bf,2.1);sun.position.set(-22,35,16);scene.add(sun);
 const mat=(c,r=.9)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(50000,50000),mat(0x526f43));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;scene.add(ground);
-const creek=new THREE.Mesh(new THREE.PlaneGeometry(10,50000),new THREE.MeshStandardMaterial({color:0x4e9b9a,roughness:.2,metalness:.08,transparent:true,opacity:.84}));creek.rotation.x=-Math.PI/2;creek.rotation.z=-.13;creek.position.set(34,-.04,-24990);scene.add(creek);
-const trail=new THREE.Mesh(new THREE.PlaneGeometry(5.8,50000),mat(0x897d58));trail.rotation.x=-Math.PI/2;trail.position.set(-1,-.105,-24990);scene.add(trail);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(100000,100000),mat(0x526f43));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;scene.add(ground);
+const creek=new THREE.Mesh(new THREE.PlaneGeometry(10,100000),new THREE.MeshStandardMaterial({color:0x4e9b9a,roughness:.2,metalness:.08,transparent:true,opacity:.84}));creek.rotation.x=-Math.PI/2;creek.rotation.z=-.13;creek.position.set(34,-.04,-49990);scene.add(creek);
+const trail=new THREE.Mesh(new THREE.PlaneGeometry(5.8,100000),mat(0x897d58));trail.rotation.x=-Math.PI/2;trail.position.set(-1,-.105,-49990);scene.add(trail);
 let seed=2026;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
 const loader=new GLTFLoader();let pending=6,worldReady=false,forestTemplate=null;const forestTiles=new Map(),forestTileSize=56,forestScale=1.6;
 function finishLoading(){if(worldReady)return;worldReady=true;for(let i=0;i<3;i++){const kind=['deer','boar','wolf'][i];spawn(kind,(rand()-.5)*38,-18-rand()*52)}$('loadStatus').textContent='RESERVE READY · WILDLIFE MODELS LOADED';$('loadStatus').classList.add('ready');$('enter').disabled=false;$('enter').textContent='ENTER THE FOREST';}
