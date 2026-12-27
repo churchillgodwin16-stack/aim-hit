@@ -17,13 +17,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Cache bundled wildlife models
-        if: github.ref != 'refs/heads/rebuild/wilderness-hunt-from-scratch'
         uses: actions/cache@v4
         with:
           path: assets/wildlife/*.glb
           key: aim-hit-wildlife-models-v1
       - name: Bundle animated wildlife models
-        if: github.ref != 'refs/heads/rebuild/wilderness-hunt-from-scratch'
         run: |
           mkdir -p assets/wildlife
           python - <<'PY'
@@ -66,13 +64,11 @@ jobs:
           print(json.dumps(report, indent=2))
           PY
       - name: Cache forest environment assets
-        if: github.ref != 'refs/heads/rebuild/wilderness-hunt-from-scratch'
         uses: actions/cache@v4
         with:
           path: assets/environment/*
           key: aim-hit-forest-environment-v1
       - name: Bundle forest environment textures and HDRI
-        if: github.ref != 'refs/heads/rebuild/wilderness-hunt-from-scratch'
         run: |
           mkdir -p assets/environment
           python - <<'PY'
