@@ -348,7 +348,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  
  weapon.position.y=-.40+Math.sin(clock.elapsedTime*1.7)*.008;if(recoil>0){recoil=Math.max(0,recoil-dt*1.35);weapon.position.z=-.82+recoil*.95;weapon.rotation.x=-recoil*.62}else{weapon.position.z=THREE.MathUtils.lerp(weapon.position.z,-.82,dt*8);weapon.rotation.x=THREE.MathUtils.lerp(weapon.rotation.x,0,dt*8)}
  if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('toast').classList.remove('show','round-end')}
- if(previewObject&&$('intro')&&!$('intro').classList.contains('hidden'))previewObject.rotation.y+=dt*.24;renderer.render(scene,camera);if(previewRenderer&&$('intro')&&!$('intro').classList.contains('hidden'))previewRenderer.render(previewScene,previewCamera)}
+ if(previewObject&&$('intro')&&!$('intro').classList.contains('hidden'))previewObject.rotation.y+=dt*.42;renderer.render(scene,camera);if(previewRenderer&&$('intro')&&!$('intro').classList.contains('hidden'))previewRenderer.render(previewScene,previewCamera)}
 setDistance(10);selectWeapon('pistol');selectEnvironment('indoor');updateStats();initWeaponAssets();animate();
 
 document.querySelector('#expeditionEntry')?.addEventListener('click',()=>{window.location.href='expedition.html'});
