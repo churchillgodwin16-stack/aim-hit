@@ -264,7 +264,7 @@ function updatePreview(){
  renderWeaponPreview();
  const descriptions={pistol:'Full-size service pistol · detailed slide, frame, grip and sights.',double:'A classic twin-barrel sporting shotgun · twin tubes and full-length stock.',rifle:'A full-length sporting rifle · detailed receiver, stock and barrel.',sniper:'A precision long-range rifle · extended barrel and optic profile.',quiet:'A low-noise sporting rifle profile · extended suppressor-style front end.'};$('weaponShowcaseInfo').innerHTML='<strong>'+previewNames[selectedWeapon]+'</strong><span>'+descriptions[selectedWeapon]+'</span>';
  $('previewCaption').textContent=environmentNames[selectedEnvironment]+' · '+previewNames[selectedWeapon];
- $('previewBadge')?.remove();
+
 }
 document.querySelectorAll('[data-weapon]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-weapon]').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectWeapon(b.dataset.weapon)}));
 // Aim state, score, and hit feedback.
