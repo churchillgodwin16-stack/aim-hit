@@ -63,3 +63,11 @@ Additional CC0 1.0 environment props from the FPS Survival Forest Outpost pack a
 - Forest undergrowth: https://cdn.3dassets.dev/assets/32689/v1/model.glb
 - Fern cluster: https://cdn.3dassets.dev/assets/32690/v1/model.glb
 - Pack page: https://3dassets.dev/assets/fps-survival-forest-outpost
+
+
+### 360-degree forest panorama and lighting
+
+- River Walk 2 HDRI by Greg Zaal, Poly Haven, CC0 1.0: https://polyhaven.com/a/river_walk_2
+- 1K HDR runtime file: https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/river_walk_2_1k.hdr
+
+The panorama supplies a natural 360-degree forest backdrop and image-based lighting behind the streamed 3D woodland tiles.
