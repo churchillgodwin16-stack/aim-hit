@@ -1,4 +1,4 @@
-name: Deploy AIM & HIT to GitHub Pages
+name: Deploy AIM & HIT — Mature Core Fix
 on:
   push:
     branches: ["prototype/first-3d-range", "feature/hunting-expedition", "feature/visual-selection-lobby", "feature/realism-gameplay-upgrade", "feature/showroom-wilderness-training", "feature/hostile-wilderness-survival", "feature/wildlife-encounter-polish", "rebuild/wilderness-hunt-from-scratch", "rebuild/quality-wilderness-combat", "fix/mature-weapon-wildlife-core", "main"]
