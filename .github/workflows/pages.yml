@@ -105,7 +105,8 @@ jobs:
                   capture_output=True, text=True
               )
               data = temp.read_bytes() if temp.exists() else b""
-              ok = result.returncode == 0 and len(data) > 100000 and data.startswith(magic)
+              min_bytes = 1000 if magic == b"glTF" else 100000
+              ok = result.returncode == 0 and len(data) > min_bytes and data.startswith(magic)
               if ok:
                   temp.replace(path)
               else:
