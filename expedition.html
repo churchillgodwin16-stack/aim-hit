@@ -38,8 +38,10 @@
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 const $=id=>document.getElementById(id),root=$('world'),scene=new THREE.Scene();
 scene.background=new THREE.Color(0x9dbda8);scene.fog=new THREE.FogExp2(0x9dbda8,.0048);
+const forestHDRI=new RGBELoader();forestHDRI.load('https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/river_walk_2_1k.hdr',texture=>{texture.mapping=THREE.EquirectangularReflectionMapping;scene.background=texture;scene.environment=texture;},undefined,e=>console.warn('Forest panorama unavailable',e));
 const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,420);camera.position.set(0,1.68,7);scene.add(camera);
 const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;root.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xd9edff,0x29432d,2.1));const sun=new THREE.DirectionalLight(0xffe8bf,2.1);sun.position.set(-22,35,16);scene.add(sun);
