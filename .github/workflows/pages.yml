@@ -63,6 +63,52 @@ jobs:
           (folder / "asset-status.json").write_text(json.dumps(report, indent=2))
           print(json.dumps(report, indent=2))
           PY
+      - name: Cache forest environment assets
+        uses: actions/cache@v4
+        with:
+          path: assets/environment/*
+          key: aim-hit-forest-environment-v1
+      - name: Bundle forest environment textures and HDRI
+        run: |
+          mkdir -p assets/environment
+          python - <<'PY'
+          from pathlib import Path
+          import json, subprocess
+          assets = {
+              "niederwihl_forest_1k.hdr": ("https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/niederwihl_forest_1k.hdr", b"#?RADIANCE"),
+              "forrest_ground_01_diff_1k.jpg": ("https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_diff_1k.jpg", b"\xff\xd8\xff"),
+              "forrest_ground_01_nor_gl_1k.jpg": ("https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_nor_gl_1k.jpg", b"\xff\xd8\xff"),
+              "forrest_ground_01_rough_1k.jpg": ("https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_rough_1k.jpg", b"\xff\xd8\xff"),
+          }
+          folder = Path("assets/environment")
+          report = {}
+          for filename, (url, magic) in assets.items():
+              path = folder / filename
+              if path.exists() and path.read_bytes().startswith(magic):
+                  data = path.read_bytes()
+                  report[filename] = {"loaded": True, "bytes": len(data), "source": "build cache"}
+                  continue
+              temp = folder / (filename + ".part")
+              result = subprocess.run(
+                  ["curl", "-fL", "--retry", "3", "--retry-delay", "2",
+                   "--connect-timeout", "20", "--max-time", "120", "-o", str(temp), url],
+                  capture_output=True, text=True
+              )
+              data = temp.read_bytes() if temp.exists() else b""
+              ok = result.returncode == 0 and len(data) > 100000 and data.startswith(magic)
+              if ok:
+                  temp.replace(path)
+              else:
+                  temp.unlink(missing_ok=True)
+                  path.unlink(missing_ok=True)
+              report[filename] = {
+                  "loaded": ok,
+                  "bytes": len(data),
+                  "error": "" if ok else result.stderr[-600:]
+              }
+          (folder / "asset-status.json").write_text(json.dumps(report, indent=2))
+          print(json.dumps(report, indent=2))
+          PY
       - name: Validate wilderness expedition JavaScript
         run: |
           python - <<'PY'
