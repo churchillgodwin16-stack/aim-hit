@@ -64,7 +64,7 @@ const animalScales={deer:.78,boar:1.05,wolf:1.12,tiger:.62,bear:.82},animalSound
 };
 const callAudio={};Object.entries(animalSounds).forEach(([k,url])=>{const a=new Audio(url);a.preload='none';a.volume=.48;callAudio[k]=a});
 const birds=new Audio('https://raw.githubusercontent.com/baziez/free-effects/main/WildCalls/BlackBirdsHelloHelloHowAreYou.mp3');birds.loop=true;birds.preload='none';birds.volume=.2;
-const weaponURLs={pistol:'https://cdn.3dassets.dev/assets/33291/v1/model.glb',double:'https://cdn.3dassets.dev/assets/27548/v1/model.glb',rifle:'https://cdn.3dassets.dev/assets/27550/v1/model.glb',sniper:'https://cdn.3dassets.dev/assets/33335/v1/model.glb',quiet:'https://cdn.3dassets.dev/assets/19437/v1/model.glb'};
+const weaponURLs={pistol:'https://cdn.3dassets.dev/assets/33291/v1/model.glb',double:'https://cdn.3dassets.dev/assets/33315/v1/model.glb',rifle:'https://cdn.3dassets.dev/assets/33323/v1/model.glb',sniper:'https://cdn.3dassets.dev/assets/33335/v1/model.glb',quiet:'https://cdn.3dassets.dev/assets/33302/v1/model.glb'};
 const weaponSounds={pistol:'p226-report-0.wav',double:'sg-report-0.wav',rifle:'ak47-report-0.wav',sniper:'awm-report-0.wav',quiet:'mp5-report-0.wav'};
 const shotAudio={};Object.entries(weaponSounds).forEach(([k,file])=>{const a=new Audio('https://raw.githubusercontent.com/yegors/hard-lines/main/public/audio/'+file);a.preload='none';a.volume=.78;shotAudio[k]=a});
 const arm=new THREE.Group();camera.add(arm);const sleeve=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,.62,12),mat(0x4b654b));sleeve.rotation.x=-.55;sleeve.position.set(.34,-.45,-.65);arm.add(sleeve);const hand=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),mat(0x5b6b48));hand.position.set(.3,-.39,-.73);hand.scale.set(1.2,.7,1.5);arm.add(hand);
