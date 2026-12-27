@@ -32,15 +32,37 @@ const mat=(c,r=.9)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),mat(cfg.ground));ground.rotation.x=-Math.PI/2;ground.position.y=-.08;scene.add(ground);
 const hdriName={forest:'niederwihl_forest',snow:'snowy_forest',savannah:'mpumalanga_veld',rainforest:'rainforest_trail',highlands:'alps_field'}[biome]||'niederwihl_forest';
 const hdr=new RGBELoader();hdr.load('./assets/environment/'+hdriName+'_1k.hdr',t=>{t.mapping=THREE.EquirectangularReflectionMapping;scene.background=t;scene.environment=t;},undefined,()=>{});
-const snowing=biome==='snow',textureSet=snowing?{diff:'snow_01_diff_1k.jpg',normal:'snow_01_nor_gl_1k.jpg',rough:'snow_01_rough_1k.jpg'}:{diff:'forrest_ground_01_diff_1k.jpg',normal:'forrest_ground_01_nor_gl_1k.jpg',rough:'forrest_ground_01_rough_1k.jpg'};
-const tx=new THREE.TextureLoader();tx.load('./assets/environment/'+textureSet.diff,t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(36,36);t.colorSpace=THREE.SRGBColorSpace;ground.material.map=t;ground.material.color.set(snowing?0xe7edf0:biome==='savannah'?0xd0b47d:biome==='highlands'?0xaaa99f:biome==='rainforest'?0xc3d5b8:0xffffff);ground.material.needsUpdate=true;},undefined,()=>{});
-tx.load('./assets/environment/'+textureSet.normal,t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(36,36);ground.material.normalMap=t;ground.material.normalScale.set(.55,.55);ground.material.needsUpdate=true},undefined,()=>{});
-tx.load('./assets/environment/'+textureSet.rough,t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(36,36);ground.material.roughnessMap=t;ground.material.needsUpdate=true},undefined,()=>{});
+const snowing=biome==='snow',savannah=biome==='savannah',textureSet=snowing?{diff:'snow_01_diff_1k.jpg',normal:'snow_01_nor_gl_1k.jpg',rough:'snow_01_rough_1k.jpg'}:{diff:'forrest_ground_01_diff_1k.jpg',normal:'forrest_ground_01_nor_gl_1k.jpg',rough:'forrest_ground_01_rough_1k.jpg'};
+const tx=new THREE.TextureLoader();
+if(savannah){
+ // A dry grass-and-earth tile avoids reusing the forest floor in the savannah.
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=512;const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#a98b52';ctx.fillRect(0,0,512,512);
+ for(let i=0;i<11000;i++){const x=rnd()*512,y=rnd()*512;ctx.strokeStyle=['#c1a46a','#8f7745','#7f7541','#d0b579'][Math.floor(rnd()*4)];ctx.globalAlpha=.18+rnd()*.28;ctx.lineWidth=.5+rnd()*1.2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(rnd()-.5)*4,y-2-rnd()*7);ctx.stroke()}
+ ctx.globalAlpha=1;const dryGrass=new THREE.CanvasTexture(canvas);dryGrass.wrapS=dryGrass.wrapT=THREE.RepeatWrapping;dryGrass.repeat.set(38,38);dryGrass.colorSpace=THREE.SRGBColorSpace;ground.material.map=dryGrass;ground.material.color.set(0xffffff);ground.material.roughness=.98;ground.material.needsUpdate=true;
+}else{
+ tx.load('./assets/environment/'+textureSet.diff,t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(36,36);t.colorSpace=THREE.SRGBColorSpace;ground.material.map=t;ground.material.color.set(snowing?0xe7edf0:biome==='highlands'?0xaaa99f:biome==='rainforest'?0xc3d5b8:0xffffff);ground.material.needsUpdate=true;},undefined,()=>{});
+ tx.load('./assets/environment/'+textureSet.normal,t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(36,36);ground.material.normalMap=t;ground.material.normalScale.set(.55,.55);ground.material.needsUpdate=true},undefined,()=>{});
+ tx.load('./assets/environment/'+textureSet.rough,t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(36,36);ground.material.roughnessMap=t;ground.material.needsUpdate=true},undefined,()=>{});
+}
 const trunk=mat(biome==='snow'?0x4d4c43:0x594331),leaves=mat(cfg.tree),leaf2=mat(biome==='savannah'?0x7d8044:0x355c3b);
 let seed=9381;const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
 function makeTree(x,z){const g=new THREE.Group();let h=4+rnd()*5;const t=new THREE.Mesh(new THREE.CylinderGeometry(.16,.38,h,8),trunk);t.position.y=h/2;g.add(t);for(let j=0;j<4;j++){const c=new THREE.Mesh(new THREE.ConeGeometry(1.7-j*.2,2.8,7),j%2?leaf2:leaves);c.position.y=h*.53+j*.85;c.scale.set(1.1,1,.9);g.add(c)}g.position.set(x,0,z);scene.add(g)}
+function makeAcacia(x,z){
+ const g=new THREE.Group(),wood=mat(0x59452f),crown=mat(0x68733d),crownLight=mat(0x87904b);
+ const h=5.2+rnd()*2.4,tr=new THREE.Mesh(new THREE.CylinderGeometry(.12,.28,h,9),wood);tr.position.y=h/2;g.add(tr);
+ for(let k=0;k<3;k++){const branch=new THREE.Mesh(new THREE.CylinderGeometry(.055,.11,2.5,7),wood);branch.position.set((k-1)*.72,h*.78,0);branch.rotation.z=(k-1)*-.48;g.add(branch)}
+ for(let k=0;k<3;k++){const canopy=new THREE.Mesh(new THREE.DodecahedronGeometry(1.55+rnd()*.45,1),k===1?crownLight:crown);canopy.position.set((k-1)*1.35,h+.55+(k===1?.12:0),0);canopy.scale.set(1.25,.34,.92);canopy.rotation.y=rnd()*Math.PI;g.add(canopy)}
+ g.position.set(x,0,z);g.scale.setScalar(.8+rnd()*.65);scene.add(g);
+}
 const treeLoader=new GLTFLoader(),treeUrls=['./assets/environment/tall_conifer.glb','./assets/environment/mid_conifer.glb','./assets/environment/young_conifer.glb'];
-Promise.all(treeUrls.map(url=>new Promise(resolve=>treeLoader.load(url,g=>resolve(g.scene),undefined,()=>resolve(null))))).then(items=>{const trees=items.filter(Boolean);if(!trees.length)return;for(let i=0;i<112;i++){let x=(rnd()-.5)*180,z=-rnd()*155-7;if(Math.abs(x)<7&&z>-42)continue;if(biome==='savannah'&&i%4!==0)continue;const tree=trees[i%trees.length].clone(true);tree.position.set(x,0,z);tree.rotation.y=rnd()*Math.PI*2;const scale=.72+rnd()*.55;tree.scale.setScalar(scale);tree.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(tree)}});
+if(savannah){
+ for(let i=0;i<28;i++){const x=(rnd()-.5)*180,z=-rnd()*155-12;if(Math.abs(x)<8&&z>-42)continue;makeAcacia(x,z)}
+ const grassGeo=new THREE.ConeGeometry(.026,.32,3),grassMat=mat(0x9a8748,.98),grass=new THREE.InstancedMesh(grassGeo,grassMat,700),dummy=new THREE.Object3D();
+ for(let i=0;i<700;i++){dummy.position.set((rnd()-.5)*170,.14,-rnd()*150-5);dummy.rotation.set((rnd()-.5)*.18,rnd()*Math.PI*2,(rnd()-.5)*.22);const s=.55+rnd()*1.25;dummy.scale.set(s,s,s);dummy.updateMatrix();grass.setMatrixAt(i,dummy.matrix)}scene.add(grass);
+}else{
+ Promise.all(treeUrls.map(url=>new Promise(resolve=>treeLoader.load(url,g=>resolve(g.scene),undefined,()=>resolve(null))))).then(items=>{const trees=items.filter(Boolean);if(!trees.length)return;for(let i=0;i<112;i++){let x=(rnd()-.5)*180,z=-rnd()*155-7;if(Math.abs(x)<7&&z>-42)continue;const tree=trees[i%trees.length].clone(true);tree.position.set(x,0,z);tree.rotation.y=rnd()*Math.PI*2;const scale=.72+rnd()*.55;tree.scale.setScalar(scale);tree.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(tree)}});
+}
 // distant layered ridgelines and low brush
 for(let i=0;i<70;i++){const bush=new THREE.Mesh(new THREE.IcosahedronGeometry(.5+rnd()*.8,1),mat(biome==='snow'?0x607a79:biome==='savannah'?0x777846:0x304b32));bush.position.set((rnd()-.5)*95,.3,-rnd()*125);bush.scale.y=.55;scene.add(bush)}
 // Handmade detailed animal rigs; always available, even when offline.
@@ -63,6 +85,24 @@ function makeBeast(kind){
 }
 const species=['wolf','boar','deer','bear','tiger'];let availableSpecies=[];function spawnAnimal(){if(!availableSpecies.length)return;const kind=availableSpecies[Math.floor(rnd()*availableSpecies.length)],model=makeBeast(kind);if(!model)return;const side=(rnd()-.5)*18;model.position.set(camera.position.x+side,.0,camera.position.z-52-rnd()*28);model.lookAt(camera.position.x,model.position.y,camera.position.z);scene.add(model);animalList.push({model,kind,hp:kind==='bear'?190:kind==='tiger'?150:kind==='boar'?105:90,alive:true,age:0,attack:0,flinch:0,phase:rnd()*6,attackTimer:0,baseY:0});}
 Promise.all(animalLoads).then(()=>{availableSpecies=species.filter(k=>animalTemplates[k]);if(availableSpecies.length){spawnAnimal();setTimeout(()=>{if(active)spawnAnimal()},2600);setTimeout(()=>{if(active)spawnAnimal()},8200)}else{active=false;$('endText').textContent='The 3D wildlife models could not be loaded. No substitute animals will be shown.';$('end').style.display='grid';$('again').style.display='none'}});
+// First-person gloved forearms keep the firearm visibly held rather than floating.
+const handsGroup=new THREE.Group();camera.add(handsGroup);
+const sleeveMat=new THREE.MeshStandardMaterial({color:0x41483b,roughness:.94});
+const gloveMat=new THREE.MeshStandardMaterial({color:0x292c27,roughness:.86});
+const cuffMat=new THREE.MeshStandardMaterial({color:0x65614c,roughness:.9});
+function limbBetween(a,b,r,material){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A),mesh=new THREE.Mesh(new THREE.CylinderGeometry(r*.82,r,d.length(),12),material);mesh.position.copy(A).add(B).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());handsGroup.add(mesh);return mesh}
+function ellipsoid(x,y,z,sx,sy,sz,material){const m=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);handsGroup.add(m);return m}
+function addGlovedHand(x,y,z,side){
+ ellipsoid(x,y,z,.125,.09,.075,gloveMat);
+ for(let i=0;i<4;i++){const fx=x+side*(.055+i*.012),fy=y-.035-i*.006;limbBetween([fx,fy,z-.012],[fx+side*.035,fy-.045,z-.025],.022,gloveMat)}
+ limbBetween([x-side*.07,y+.015,z],[x-side*.12,y-.045,z-.025],.027,gloveMat);
+}
+limbBetween([.52,-1.04,-.42],[.22,-.55,-.91],.105,sleeveMat);
+limbBetween([-.52,-1.04,-.42],[-.22,-.54,-.91],.105,sleeveMat);
+limbBetween([.24,-.59,-.86],[.21,-.53,-.94],.112,cuffMat);
+limbBetween([-.24,-.58,-.86],[-.21,-.52,-.94],.112,cuffMat);
+addGlovedHand(.17,-.50,-.91,1);
+addGlovedHand(-.20,-.47,-.99,-1);
 const weaponGroup=new THREE.Group();camera.add(weaponGroup);
 // Keep the firearm inside the mobile camera frustum, below the reticle.
 weaponGroup.position.set(.08,-.34,-1.02);weaponGroup.visible=false;
