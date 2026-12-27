@@ -50,11 +50,17 @@ let gun='rifle',sceneChoice='forest',envIndex=0;
 const environments=[['forest','GREEN FOREST','Dense woodland, deep shadows and open forest trails.'],['savannah','OPEN SAVANNAH','Wide golden grasslands, scattered acacia and distant horizons.'],['snow','FROST VALLEY','Cold alpine wilderness with snow-covered ridges and pine forests.'],['rainforest','TROPICAL RAINFOREST','Thick tropical canopy, humid green valleys and wild trails.'],['highlands','ROCKY HIGHLANDS','Dramatic mountain slopes, rugged ridges and open valleys.']];
 const slides=[...document.querySelectorAll('.envslide')],dots=[...document.querySelectorAll('.envdot')];
 function showEnvironment(i){envIndex=(i+environments.length)%environments.length;sceneChoice=environments[envIndex][0];slides.forEach((x,n)=>x.classList.toggle('active',n===envIndex));dots.forEach((x,n)=>x.classList.toggle('active',n===envIndex));document.getElementById('envtitle').textContent=environments[envIndex][1];document.getElementById('envdesc').textContent=environments[envIndex][2]}
-document.getElementById('envprev').addEventListener('click',()=>showEnvironment(envIndex-1));
-document.getElementById('envnext').addEventListener('click',()=>showEnvironment(envIndex+1));
-dots.forEach((d,i)=>d.addEventListener('click',()=>showEnvironment(i)));
+// Auto-advance only while the player is browsing. The first deliberate
+// interaction locks the chosen environment so it cannot change before entry.
 let envTimer=setInterval(()=>showEnvironment(envIndex+1),5200);
-document.getElementById('environment').addEventListener('touchstart',()=>clearInterval(envTimer),{passive:true});
+function stopEnvironmentAutoAdvance(){if(envTimer){clearInterval(envTimer);envTimer=null}}
+const environment=document.getElementById('environment');
+environment.addEventListener('pointerdown',stopEnvironmentAutoAdvance,{passive:true});
+environment.addEventListener('touchstart',stopEnvironmentAutoAdvance,{passive:true});
+document.getElementById('envprev').addEventListener('click',()=>{stopEnvironmentAutoAdvance();showEnvironment(envIndex-1)});
+document.getElementById('envnext').addEventListener('click',()=>{stopEnvironmentAutoAdvance();showEnvironment(envIndex+1)});
+dots.forEach((d,i)=>d.addEventListener('click',()=>{stopEnvironmentAutoAdvance();showEnvironment(i)}));
+document.getElementById('enter').addEventListener('click',stopEnvironmentAutoAdvance);
 document.querySelectorAll('[data-gun]').forEach(b=>b.addEventListener('click',()=>{gun=b.dataset.gun;document.querySelectorAll('[data-gun]').forEach(x=>x.classList.toggle('selected',x===b))}));
 document.getElementById('enter').addEventListener('click',()=>location.href='./expedition.html?gun='+encodeURIComponent(gun)+'&scene='+encodeURIComponent(sceneChoice));
 const models={pistol:'./assets/weapons/pistol.glb',shotgun:'./assets/weapons/shotgun.glb',rifle:'./assets/weapons/rifle.glb',sniper:'./assets/weapons/sniper.glb',smg:'./assets/weapons/smg.glb'};
