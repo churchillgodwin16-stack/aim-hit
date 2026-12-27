@@ -12,7 +12,7 @@
 <div class="hud"><div class="top"><div class="brand">AIM & HIT<small id="sceneLabel">WILDERNESS HUNT</small></div><a class="exit" href="./">MENU</a><div class="stats"><div class="stat"><small>HITS</small><b id="score">0</b></div><div class="stat"><small>HEALTH</small><b id="health">100</b></div></div></div>
 <div id="look"></div><div class="reticle"><i></i></div><div class="weaponname" id="weaponLabel">SPORT RIFLE</div>
 <div class="controls"><div class="joy" id="joy"><div class="stick" id="stick"></div></div><div class="actions"><button class="smallbtn" id="run">RUN</button><button class="fire" id="fire">FIRE</button></div></div><div class="toast" id="toast"></div></div>
-<div class="overlay" id="end" style="display:none"><div class="dialog"><div style="font-size:9px;letter-spacing:.22em;color:#d9c99c;font-weight:900">WILDERNESS EXPEDITION</div><h1>HUNT OVER</h1><p id="endText">The animal reached you.</p><button class="primary" id="again">PLAY AGAIN</button><a href="./" style="display:block;color:#c4cbb9;font-size:11px;margin-top:16px;text-decoration:none">CHANGE GUN / ENVIRONMENT</a></div></div>
+<div class="overlay" id="end" style="display:none"><div class="dialog"><div style="font-size:9px;letter-spacing:.22em;color:#d9c99c;font-weight:900">WILDERNESS EXPEDITION</div><h1>GAME OVER</h1><p id="endText">The animal reached you.</p><button class="primary" id="again">PLAY AGAIN</button><a href="./" style="display:block;color:#c4cbb9;font-size:11px;margin-top:16px;text-decoration:none">CHANGE GUN / ENVIRONMENT</a></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -37,7 +37,8 @@ if(biome==='forest'){
 const trunk=mat(biome==='snow'?0x4d4c43:0x594331),leaves=mat(cfg.tree),leaf2=mat(biome==='savannah'?0x7d8044:0x355c3b);
 let seed=9381;const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
 function makeTree(x,z){const g=new THREE.Group();let h=4+rnd()*5;const t=new THREE.Mesh(new THREE.CylinderGeometry(.16,.38,h,8),trunk);t.position.y=h/2;g.add(t);for(let j=0;j<4;j++){const c=new THREE.Mesh(new THREE.ConeGeometry(1.7-j*.2,2.8,7),j%2?leaf2:leaves);c.position.y=h*.53+j*.85;c.scale.set(1.1,1,.9);g.add(c)}g.position.set(x,0,z);scene.add(g)}
-for(let i=0;i<135;i++){let x=(rnd()-.5)*180,z=-rnd()*155-7;if(Math.abs(x)<7&&z>-42)continue;if(biome==='savannah'&&i%4!==0)continue;makeTree(x,z)}
+const treeLoader=new GLTFLoader(),treeUrls=['https://cdn.3dassets.dev/assets/32683/v1/model.glb','https://cdn.3dassets.dev/assets/32684/v1/model.glb','https://cdn.3dassets.dev/assets/32685/v1/model.glb'];
+Promise.all(treeUrls.map(url=>new Promise(resolve=>treeLoader.load(url,g=>resolve(g.scene),undefined,()=>resolve(null))))).then(items=>{const trees=items.filter(Boolean);if(!trees.length)return;for(let i=0;i<112;i++){let x=(rnd()-.5)*180,z=-rnd()*155-7;if(Math.abs(x)<7&&z>-42)continue;if(biome==='savannah'&&i%4!==0)continue;const tree=trees[i%trees.length].clone(true);tree.position.set(x,0,z);tree.rotation.y=rnd()*Math.PI*2;const scale=.72+rnd()*.55;tree.scale.setScalar(scale);tree.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(tree)}});
 // distant layered ridgelines and low brush
 for(let i=0;i<70;i++){const bush=new THREE.Mesh(new THREE.IcosahedronGeometry(.5+rnd()*.8,1),mat(biome==='snow'?0x607a79:biome==='savannah'?0x777846:0x304b32));bush.position.set((rnd()-.5)*95,.3,-rnd()*125);bush.scale.y=.55;scene.add(bush)}
 // Handmade detailed animal rigs; always available, even when offline.
