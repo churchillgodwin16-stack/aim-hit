@@ -52,3 +52,14 @@ All listed models are CC0 1.0:
 - Forest birdsong: BlackBirdsHelloHelloHowAreYou.mp3, CC0 collection — https://github.com/baziez/free-effects
 
 Animal calls are triggered at intervals when wildlife is within hearing range; the forest birdsong is a quiet ambient layer. The tiger clip is a generated game sound effect, not a field recording.
+
+
+### Forest ground dressing
+
+Additional CC0 1.0 environment props from the FPS Survival Forest Outpost pack are placed around streamed woodland tiles:
+
+- Fallen log: https://cdn.3dassets.dev/assets/32687/v1/model.glb
+- Boulder cluster: https://cdn.3dassets.dev/assets/32688/v1/model.glb
+- Forest undergrowth: https://cdn.3dassets.dev/assets/32689/v1/model.glb
+- Fern cluster: https://cdn.3dassets.dev/assets/32690/v1/model.glb
+- Pack page: https://3dassets.dev/assets/fps-survival-forest-outpost
