@@ -1,7 +1,7 @@
 name: Deploy AIM & HIT to GitHub Pages
 on:
   push:
-    branches: ["prototype/first-3d-range", "feature/hunting-expedition", "feature/visual-selection-lobby", "feature/realism-gameplay-upgrade", "feature/showroom-wilderness-training", "main"]
+    branches: ["prototype/first-3d-range", "feature/hunting-expedition", "feature/visual-selection-lobby", "feature/realism-gameplay-upgrade", "feature/showroom-wilderness-training", "feature/hostile-wilderness-survival", "main"]
   workflow_dispatch:
 permissions:
   contents: read
