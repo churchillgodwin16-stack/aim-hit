@@ -83,7 +83,7 @@ function makeBeast(kind){
  }
  return null;
 }
-const species=['wolf','boar','deer','bear','tiger'];let availableSpecies=[];function spawnAnimal(){if(!availableSpecies.length)return;const kind=availableSpecies[Math.floor(rnd()*availableSpecies.length)],model=makeBeast(kind);if(!model)return;const side=(rnd()-.5)*18;model.position.set(camera.position.x+side,.0,camera.position.z-32-rnd()*10);model.lookAt(camera.position.x,model.position.y,camera.position.z);scene.add(model);animalList.push({model,kind,hp:kind==='bear'?190:kind==='tiger'?150:kind==='boar'?105:90,alive:true,age:0,attack:0,flinch:0,phase:rnd()*6,attackTimer:0,baseY:0});}
+const species=['wolf','boar','deer','bear','tiger'];let availableSpecies=[];function spawnAnimal(){if(!availableSpecies.length)return;const kind=availableSpecies[Math.floor(rnd()*availableSpecies.length)],model=makeBeast(kind);if(!model)return;const side=(rnd()-.5)*13;model.position.set(camera.position.x+side,.0,camera.position.z-24-rnd()*6);model.lookAt(camera.position.x,model.position.y,camera.position.z);scene.add(model);animalList.push({model,kind,hp:kind==='bear'?190:kind==='tiger'?150:kind==='boar'?105:90,alive:true,age:0,attack:0,flinch:0,phase:rnd()*6,attackTimer:0,baseY:0});}
 Promise.all(animalLoads).then(()=>{availableSpecies=species.filter(k=>animalTemplates[k]);if(availableSpecies.length){spawnAnimal();setTimeout(()=>{if(active)spawnAnimal()},1600);setTimeout(()=>{if(active)spawnAnimal()},3800)}else{active=false;$('endText').textContent='The 3D wildlife models could not be loaded. No substitute animals will be shown.';$('end').style.display='grid';$('again').style.display='none'}});
 // Load the authored FPS arms and sample their rifle-hold animation pose.
 const handsGroup=new THREE.Group();camera.add(handsGroup);handsGroup.position.set(.08,-.35,-.72);handsGroup.visible=false;
@@ -93,8 +93,13 @@ wildlifeLoader.load('./assets/arms/fps_demo_arms.glb',g=>{
  // Keep only the rigged arm mesh. The source GLB also contains hidden weapon
  // attachments for many other loadouts; they must not appear over our weapon.
  model.traverse(o=>{
-  if(o.isSkinnedMesh){o.visible=true;o.castShadow=true;o.receiveShadow=true}
-  else if(o.isMesh)o.visible=false;
+  if(o.isSkinnedMesh){
+   o.visible=true;o.castShadow=true;o.receiveShadow=true;
+   const skin=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();
+   const mats=Array.isArray(skin)?skin:[skin];
+   mats.forEach(m=>{if(m.color)m.color.setHex(0x956b4b);m.roughness=.86;m.metalness=0;m.needsUpdate=true});
+   o.material=skin;
+  }else if(o.isMesh)o.visible=false;
  });
  handsGroup.add(model);
  armsMixer=new THREE.AnimationMixer(model);
